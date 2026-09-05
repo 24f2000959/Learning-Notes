@@ -1,93 +1,39 @@
-# Modern Application Development - II
+# 1. Web Server
 
-# Web Servers
-
-## 1. Introduction
-
-This lecture introduces **Web Servers** as a foundation for understanding how to handle **asynchronous tasks** in web applications.
-
-A web application may need to perform tasks that take a long time. Therefore, we first need to understand how web servers work and why long-running tasks can create problems.
-
-### Topics Covered
-
-- How a basic web server works
-- Listening on a port
-- Flask as a web server
-- Blocking / non-threaded servers
-- Threaded servers
-- Limitations of threads
-- Concurrency vs parallelism
-- Blocking servers and interactivity
-- Long-running tasks
-- Compute-intensive tasks
-- Task servers
-- Asynchronous task frameworks
-- Message queues and brokers
-- Execution systems
-- Threads, coroutines and greenlets
-- Using different programming languages for workers
-- Celery
-
----
-
-# 2. Simplest Possible HTTP Server
-
-At the most basic level, an HTTP server performs the following operations:
-
-1. Opens a TCP connection in **listen mode**
-2. Waits for incoming connections
-3. Reads the incoming request
-4. Interprets the request
-5. Generates a response
-6. Sends the response back to the client
+A **web server** receives requests from clients and sends responses back.
 
 ### Basic Flow
 
 ```text
-Client / Browser
-       |
-       | HTTP Request
-       v
-   Web Server
-       |
-       | Process Request
-       v
- HTTP Response
-       |
-       v
-Client / Browser
+Client
+   |
+   | HTTP Request
+   v
+Web Server
+   |
+   | Process Request
+   v
+HTTP Response
+   |
+   v
+Client
 ```
 
-The simplest HTTP server can therefore be thought of as:
-
-```text
-Listen
-  ↓
-Receive Request
-  ↓
-Read Request
-  ↓
-Process Request
-  ↓
-Generate Response
-  ↓
-Send Response
-```
+A web server can perform application logic and generate the response required by the client.
 
 ---
 
-# 3. Listening on a Port
+# 2. Listening on a Port
 
 A server application listens on a particular **port**.
 
 For example:
 
-- Port `80` is commonly associated with HTTP.
-- Flask examples can run on ports such as `5000`, `8000`, or another specified port.
+- Port `80` → commonly associated with HTTP
+- Port `5000` → commonly used in Flask examples
+- Port `8000` → another commonly used development port
 
-The operating system receives network packets and checks their destination information.
-
-If a packet is targeted at a particular port, the operating system sends that packet to the application that is listening on that port.
+The operating system receives network packets and uses destination information to determine which application should receive them.
 
 ### Simple Analogy
 
@@ -97,609 +43,94 @@ Think of a port as a **numbered door** into a computer.
                  SERVER
         +---------------------+
         |                     |
-        | Port 80  → Web app  |
+        | Port 80  → Web App  |
         | Port 22  → SSH      |
         | Port ...            |
         |                     |
         +---------------------+
 ```
 
-The port helps the operating system determine **which application should receive the communication**.
-
 ---
 
-# 4. Networking Stack
-
-The operating system contains a networking stack that receives packets from a network.
-
-The network could be:
-
-- Ethernet
-- Wi-Fi
-- A telephone/dial-up network
-- Other networking mechanisms
-
-The packets received by the operating system contain Internet Protocol information.
-
-They can also contain additional headers indicating that they belong to **TCP (Transmission Control Protocol)**.
-
-A TCP connection contains information about the application/port that the connection is trying to reach.
-
-For example:
-
-```text
-Network Packet
-      |
-      v
-TCP Information
-      |
-      v
-Destination Port = 80
-      |
-      v
-Operating System
-      |
-      v
-Application Listening on Port 80
-```
-
----
-
-# 5. What Does the Web Server Do?
-
-Once the web server receives a connection, it:
-
-1. Reads the data sent by the client.
-2. Interprets the data as an HTTP request.
-3. Checks whether the request makes sense.
-4. Processes the request.
-5. Generates an appropriate response.
-6. Sends the response back to the client.
-
-### Basic Flow
-
-```text
-Incoming Connection
-        |
-        v
-Read Request
-        |
-        v
-Interpret HTTP Request
-        |
-        v
-Process Request
-        |
-        v
-Generate Response
-        |
-        v
-Send Response
-```
-
----
-
-# 6. Flask as a Web Server
-
-Flask is used in the course as a way to implement a basic web server.
-
-A Flask application:
-
-- Is written in Python.
-- Listens on a particular port.
-- Receives incoming requests.
-- Interprets those requests.
-- Generates responses.
-
-The response could be:
-
-- Plain text
-- Rendered HTML
-- A template
-- A file
-
-### Basic Architecture
-
-```text
-Browser
-   |
-   | HTTP Request
-   v
-Flask Application
-   |
-   | Process Request
-   v
-Response
-   |
-   v
-Browser
-```
-
----
-
-# 7. Flask Routing
-
-Flask uses routes to determine which Python function should handle a particular request.
-
-Example:
+# 3. Flask Web Server
 
 ```python
 @app.route("/")
 def home():
     return "Hello"
 ```
+**By default threaded mode is onn in flask server.**
 
-When the browser sends:
+# 4. Blocking / Non-Threaded Server
 
-```text
-GET /
-```
-
-Flask invokes:
-
-```text
-home()
-```
-
-The value returned by the function becomes the response sent to the browser.
-
-### Flow
-
-```text
-GET /
-  |
-  v
-Flask Route
-  |
-  v
-home()
-  |
-  v
-"Hello"
-  |
-  v
-Browser
-```
-
----
-
-# 8. Example Flask Application
-
-The lecture demonstrates a simple Flask application containing:
-
-- Flask
-- Python's `time` module
-- A global variable `x`
-- A route for `GET /`
-
-A simplified version is:
-
-```python
-from flask import Flask
-import time
-
-app = Flask(__name__)
-
-x = 1
-
-@app.route("/")
-def hello_repler():
-    global x
-
-    x += 1
-
-    print(time.asctime())
-
-    time.sleep(2)
-
-    return "Hello, Repler! " + str(x) + " " + time.asctime()
-```
-
-The function performs several operations:
-
-1. Accesses the global variable `x`.
-2. Increments `x`.
-3. Prints the current time.
-4. Sleeps for 2 seconds.
-5. Returns a string to the browser.
-
----
-
-# 9. Server Console vs Browser
-
-An important distinction is between output printed by the server and data returned to the browser.
-
-For example:
-
-```python
-print(time.asctime())
-```
-
-prints the time on the **server console**.
-
-It does not send that output to the browser.
-
-On the other hand:
-
-```python
-return "Hello"
-```
-
-produces the HTTP response sent to the browser.
-
-### Flow
-
-```text
-Python Function
-      |
-      +---- print() ----> Server Console
-      |
-      +---- return -----> Browser
-```
-
----
-
-# 10. `time.sleep()`
-
-The example contains:
-
-```python
-time.sleep(2)
-```
-
-This causes the current execution to wait for **2 seconds**.
-
-The lecture uses this deliberately to demonstrate the behavior of blocking and threaded servers.
+In a non-threaded server, requests are handled sequentially.
 
 Conceptually:
 
 ```text
-Request
-   |
-   v
-Execute Function
-   |
-   v
-sleep(2)
-   |
-   | Wait 2 seconds
-   v
-Return Response
-```
-
-During `sleep()`, the request has not completed.
-
----
-
-# 11. Running the Flask Application
-
-The application can be started using:
-
-```python
-if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=8080,
-        threaded=False
-    )
-```
-
-### `host`
-
-```python
-host="0.0.0.0"
-```
-
-means the application listens on all IP addresses that the system is connected to.
-
-### `port`
-
-```python
-port=8080
-```
-
-specifies the port on which the Flask application listens.
-
-### `threaded`
-
-```python
-threaded=False
-```
-
-specifies that the server should run in non-threaded mode.
-
-The lecture uses `threaded=False` to demonstrate blocking behavior.
-
----
-
-# 12. Non-Threaded / Blocking Server
-
-A **non-threaded server** handles requests one at a time.
-
-Suppose Request 1 takes 2 seconds:
-
-```text
 Request 1
-    |
-    v
+   |
+   v
 Processing
-    |
-    | 2 seconds
-    v
+   |
+   v
+Response
+   |
+   v
+Request 2
+   |
+   v
+Processing
+   |
+   v
 Response
 ```
 
-If Request 2 arrives during this time:
+If Request 1 takes a long time, Request 2 has to wait.
 
-```text
-Request 1 → [==========] → Response
-Request 2 → waits
-```
+### Important
 
-Request 2 has to wait until Request 1 is finished.
+> A long-running request can block other requests in non-threaded server.
 
 ---
 
-# 13. Multiple Requests in Non-Threaded Mode
+# 5. Threaded Server
 
-Suppose the browser sends three requests quickly:
-
-```text
-Request 1
-Request 2
-Request 3
-```
-
-The requests are handled sequentially:
+A threaded server can use separate threads to handle different requests.
 
 ```text
-Request 1 → Processing → Response
-                              |
-                              v
-                         Request 2
-                              |
-                         Processing
-                              |
-                              v
-                           Response
-                              |
-                              v
-                         Request 3
+Request 1 → Thread 1
+Request 2 → Thread 2
+Request 3 → Thread 3
+Request 4 → Thread 4
 ```
 
-The server handles the next request only after finishing the current one.
+Multiple requests can therefore be active **concurrently**.
 
----
-
-# 14. Demonstration of Blocking Behavior
-
-In the lecture, the browser sends several requests quickly.
-
-Each request contains:
-
-```python
-time.sleep(2)
-```
-
-In non-threaded mode, the requests do not all execute simultaneously.
-
-Instead:
-
-```text
-Request 1 → sleep(2) → Response
-                           |
-                           v
-                      Request 2
-                           |
-                       sleep(2)
-                           |
-                           v
-                       Response
-                           |
-                           v
-                      Request 3
-```
-
-This is why multiple requests take longer when processed sequentially.
-
----
-
-# 15. Why Does the Server Block?
-
-The important setting is:
-
-```python
-threaded=False
-```
-
-While the server is busy responding to one request, it cannot accept another request in the same way.
-
-Therefore:
-
-```text
-Request 1
-   |
-   | Server busy
-   |
-Request 2 → Wait
-Request 3 → Wait
-```
-
-The lecture demonstrates that the server becomes ready to listen for the next request only after the current request has finished.
-
----
-
-# 16. Threaded Web Server
-
-A threaded web server can handle multiple requests concurrently.
-
-When:
-
-```python
-threaded=True
-```
-
-is used, the server can accept a new request even while another request is still being processed.
-
-Conceptually:
+### Example
 
 ```text
 Request 1 → Thread 1 → Processing
 Request 2 → Thread 2 → Processing
 Request 3 → Thread 3 → Processing
-Request 4 → Thread 4 → Processing
 ```
+
+This improves the ability of the server to handle multiple requests at the same time.
 
 ---
 
-# 17. How a Threaded Web Server Works
+# 6. Problem with Too Many Threads
 
-A threaded server generally:
+Threads consume system resources.
 
-1. Accepts an incoming request.
-2. Starts a new thread to handle that request.
-3. Immediately goes back to listening for the next request.
-
-### Architecture
-
-```text
-                 Web Server
-                     |
-              Listen for Request
-                     |
-       +-------------+-------------+
-       |             |             |
-       v             v             v
-   Request 1     Request 2     Request 3
-       |             |             |
-    Thread 1      Thread 2      Thread 3
-       |             |             |
-       v             v             v
-   Response       Response       Response
-```
-
-The web server's main responsibility is to accept requests and hand them off for processing.
-
----
-
-# 18. Receptionist Analogy
-
-A threaded web server can be compared to a receptionist.
-
-The receptionist:
-
-1. Receives a person/request.
-2. Determines who should handle the request.
-3. Directs the person to the appropriate worker.
-4. Immediately becomes available for the next person.
-
-Similarly:
-
-```text
-Incoming Request
-       |
-       v
-Web Server
-       |
-       | Hand off
-       v
-Worker / Thread
-       |
-       v
-Process Request
-```
-
-The web server does not need to perform all the work itself.
-
----
-
-# 19. Flask Threaded Mode
-
-In the setup discussed in the lecture, Flask operates in threaded mode by default.
-
-When threaded mode is enabled, multiple requests can be accepted even when previous requests are still pending.
-
-For example:
-
-```text
-Request 1 → sleep(2)
-Request 2 → sleep(2)
-Request 3 → sleep(2)
-Request 4 → sleep(2)
-```
-
-These requests can all be active during approximately the same 2-second period.
-
----
-
-# 20. Multiple Requests in Threaded Mode
-
-Suppose four requests arrive quickly:
-
-```text
-Request 1
-Request 2
-Request 3
-Request 4
-```
-
-The server can create separate threads:
-
-```text
-Request 1 → Thread 1 → sleep(2)
-Request 2 → Thread 2 → sleep(2)
-Request 3 → Thread 3 → sleep(2)
-Request 4 → Thread 4 → sleep(2)
-```
-
-All four requests can progress concurrently.
-
-The responses therefore arrive close together rather than waiting for one another sequentially.
-
----
-
-# 21. Blocking vs Threaded
-
-| Non-Threaded / Blocking | Threaded |
-|---|---|
-| Handles one request at a time | Can handle multiple requests |
-| Later requests wait | New requests can be accepted |
-| One long request can block others | Other requests can continue |
-| Poorer interactivity | Better interactivity |
-| Does not create a new thread per request | Uses separate threads to handle requests |
-| Lower thread resource usage | Each thread consumes resources |
-
-### Non-Threaded
-
-```text
-R1 ██████████
-             R2 ██████████
-                         R3 ██████████
-```
-
-### Threaded
-
-```text
-R1 ██████████
-R2 ██████████
-R3 ██████████
-```
-
----
-
-# 22. Threads Consume Resources
-
-Threading is not free.
-
-Each thread consumes system resources.
-
-These include:
+Each thread can require:
 
 - Memory
 - CPU time
-- Operating-system scheduling resources
+- Operating-system scheduling
+- Context switching
 
-If a large number of threads are active simultaneously:
+If a very large number of requests arrive:
 
 ```text
 Many Requests
@@ -708,793 +139,657 @@ Many Requests
 Many Threads
       |
       v
-More Memory Usage
-      |
-      v
-More CPU Scheduling
-      |
-      v
-Possible Slowdown
+High Resource Usage
 ```
+
+Therefore:
+
+> Threading improves concurrency, but creating an unlimited number of threads is not practical.
 
 ---
 
-# 23. Problems with Thousands of Threads
+# 7. Concurrency
 
-Suppose there are thousands of active threads:
+**Concurrency** means that multiple tasks can make progress during overlapping periods.
+
+Concurrency does **not** necessarily mean that the tasks are physically executing at exactly the same time.
+
+### Example: Single Core
+
+Consider a single-core CPU:
 
 ```text
-1000+ Threads
-     |
-     +----> Memory consumption
-     |
-     +----> CPU scheduling
-     |
-     +----> Context switching
+CPU
+ |
+ +-- Task A
+ |
+ +-- Task B
 ```
 
-The system may:
-
-- Run out of memory
-- Spend too much CPU time switching between threads
-- Become slower
-- Experience degraded performance
-
-Therefore, threading improves concurrency but has limits.
-
----
-
-# 24. Scaling Across Multiple Servers
-
-If one server cannot handle the number of threads required, the workload can potentially be distributed across multiple servers.
-
-Conceptually:
+The CPU can switch between the tasks:
 
 ```text
-             Incoming Requests
-                    |
-          +---------+---------+
-          |                   |
-          v                   v
-      Server 1             Server 2
-          |                   |
-       Threads             Threads
+Task A → Task B → Task A → Task B → Task A
 ```
 
-This allows the workload to be distributed.
+This switching is called **context switching**.
 
-The question becomes whether tasks can be:
-
-- Kept on the same server
-- Distributed among different servers
-- Scaled across multiple servers
+Therefore, concurrency is possible even in a **single-core environment**.
 
 ---
 
-# 25. Concurrency
+# 8. Context Switching
 
-**Concurrency** means that multiple tasks are logically happening during overlapping periods.
+**Context switching** means switching the CPU's execution from one task/thread to another.
 
-They do not necessarily execute physically at the exact same instant.
+Example:
+
+```text
+Time →
+
+Task A |████|
+Task B       |████|
+Task A             |████|
+Task B                   |████|
+```
+
+The CPU rapidly switches between tasks.
+
+This allows multiple tasks to make progress even when there is only one CPU core.
+
+### Important
+
+> **Concurrency can be achieved using context switching in a single-core environment.**
+
+This is an important quiz concept.
+
+---
+
+# 9. Concurrency Does NOT Mean Sequential Completion
+
+A common mistake is to think:
+
+> "In concurrency, one thread must finish before another thread starts."
+
+This is **not correct**.
+
+In concurrency:
+
+```text
+Thread 1 → Start
+Thread 2 → Start
+Thread 1 → Continue
+Thread 2 → Continue
+Thread 1 → Finish
+Thread 2 → Finish
+```
+
+The execution of the tasks can overlap.
+
+One thread does **not** have to completely finish before another thread starts.
+
+### MCQ Trap
+
+```text
+"In concurrency, one thread must be completed before another thread starts."
+```
+
+**False.**
+
+That describes sequential execution rather than concurrency.
+
+---
+
+# 10. Parallelism
+
+**Parallelism** means that multiple tasks are physically executed at the same time.
+
+This requires multiple processing resources.
 
 For example:
 
 ```text
-Task A → 1 ms
-Task B → 1 ms
-Task A → 1 ms
-Task B → 1 ms
+CPU 1 → Thread A
+CPU 2 → Thread B
 ```
 
-The CPU can switch rapidly between the tasks.
-
-This can make it appear to a human that both tasks are happening at the same time.
+Both threads can execute simultaneously.
 
 ---
 
-# 26. Time Multiplexing
+# 11. Concurrency vs Parallelism
 
-Consider:
+| Concurrency | Parallelism |
+|---|---|
+| Multiple tasks can make progress during overlapping periods | Multiple tasks execute simultaneously |
+| Can happen on a single-core CPU | Requires multiple processing resources for true simultaneous execution |
+| Can use context switching | Can use multiple processors/cores |
+| Focuses on managing multiple tasks | Focuses on simultaneous execution |
+
+### Simple Diagram
+
+#### Concurrency
 
 ```text
-Task A → 1 ms
-Task B → 1 ms
-Task A → 1 ms
-Task B → 1 ms
+Single CPU
+
+Task A → Task B → Task A → Task B
 ```
 
-The CPU is rapidly switching between tasks.
-
-This is called **time multiplexing**.
-
-The CPU can switch so rapidly that humans perceive the tasks as happening simultaneously.
-
-This is an example of **concurrent execution**.
-
----
-
-# 27. Parallelism
-
-**Parallelism** means that multiple tasks are physically executing at the same time using multiple processors or cores.
-
-For example:
+#### Parallelism
 
 ```text
 CPU 1 → Task A
 CPU 2 → Task B
 ```
 
-Here, Task A and Task B are actually being executed simultaneously.
+---
+
+# 12. Most Important Difference
+
+```text
+CONCURRENCY
+    ≠
+PARALLELISM
+```
+
+### Remember
+
+> **Concurrency is about multiple tasks being in progress.**
+
+> **Parallelism is about multiple tasks executing at the same time.**
 
 ---
 
-# 28. Concurrency vs Parallelism
+# 13. Quiz Concept: Concurrency on a Single Core
+
+### Statement
+
+> Concurrency is achieved using context switching in a single-core environment.
+
+### Correct
+
+**TRUE**
+
+A single CPU core can switch between multiple threads/tasks.
 
 ```text
-Concurrency != Parallelism
+Task A
+  ↓
+Context Switch
+  ↓
+Task B
+  ↓
+Context Switch
+  ↓
+Task A
 ```
 
-### Concurrency
-
-Multiple tasks can make progress during overlapping periods.
-
-### Parallelism
-
-Multiple tasks physically execute at the same time.
-
-### Important Exam Point
-
-> **Threads imply concurrency, but threads do not automatically imply parallelism.**
+Therefore, concurrency does not require multiple CPU cores.
 
 ---
 
-# 29. Threads Do Not Require One CPU Core Each
+# 14. Quiz Concept: Threads in Concurrency
 
-Suppose a computer has:
+### Statement
 
-```text
-4 CPU cores
-```
+> In concurrency, one thread must be completed before another thread starts.
 
-It can still run:
+### Correct
 
-```text
-Thousands of threads
-```
+**FALSE**
 
-because the operating system can rapidly switch between threads.
-
-Therefore:
+Concurrent tasks can overlap in their execution.
 
 ```text
-Number of Threads != Number of CPU Cores
+Thread A → ████████
+Thread B →     ████████
 ```
 
-A system with only a few cores can still support many concurrent threads.
+Thread B can start before Thread A has completed.
 
 ---
 
-# 30. Why Threaded Web Servers Are Powerful
+# 15. Quiz Concept: Parallelism
 
-Threaded web servers can handle large numbers of incoming requests because many requests can be active concurrently.
+### Statement
+
+> In parallelism, multiple threads can be executed at the same time on multiple processors.
+
+### Correct
+
+**TRUE**
 
 For example:
 
 ```text
-Request 1 → Thread 1
-Request 2 → Thread 2
-Request 3 → Thread 3
-...
-Request N → Thread N
+Processor 1 → Thread A
+Processor 2 → Thread B
+Processor 3 → Thread C
 ```
 
-The operating system manages the concurrent execution of these threads.
-
-However, the number of threads is still limited by available resources.
+These threads can execute simultaneously.
 
 ---
 
-# 31. Blocking Server
+# 16. Long-Running Tasks
 
-A blocking server causes the client to wait until the server responds.
+Some backend operations can take a significant amount of time.
 
-This can be poor for interactivity.
+Examples include:
+
+- Computationally intensive processing
+- Image processing
+- Face recognition
+- Other heavy computations
+
+Example:
+
+```text
+User uploads image
+       |
+       v
+Face Detection
+       |
+       v
+Face Recognition
+       |
+       v
+Database Matching
+       |
+       v
+Result
+```
+
+Such tasks can take much longer than a normal web request.
+
+---
+
+# 17. Problem with Long-Running Tasks
+
+Suppose the web server directly performs a computationally intensive task.
+
+```text
+Client
+  |
+  v
+Web Server
+  |
+  v
+Long Computation
+  |
+  v
+Response
+```
+
+The web server has to spend time performing the computation.
+
+This can cause:
+
+- Long response times
+- Poor user experience
+- Other requests waiting
+- High resource usage
+
+---
+
+# 18. Long-Running Tasks with Threads
+
+Threading can allow multiple long-running tasks to execute concurrently.
+
+```text
+Request 1 → Thread 1 → Heavy Task
+Request 2 → Thread 2 → Heavy Task
+Request 3 → Thread 3 → Heavy Task
+```
+
+However, if thousands of users submit computationally intensive tasks:
+
+```text
+1000 Requests
+      |
+      v
+1000 Threads
+      |
+      v
+High Resource Usage
+```
+
+Therefore, simply adding more threads may not be the best solution.
+
+---
+
+# 19. Asynchronous Backend Tasks
+
+An **asynchronous backend task** allows a long-running task to be handled separately from the immediate request-response operation.
+
+Instead of:
+
+```text
+Client
+  |
+  v
+Web Server
+  |
+  v
+Long Task
+  |
+  v
+Response
+```
+
+we can use:
+
+```text
+Client
+  |
+  v
+Web Server
+  |
+  | Submit Task
+  v
+Task Server
+  |
+  v
+Long Task
+```
+
+The web server can continue handling other work rather than waiting for the long-running task to finish.
+
+---
+
+# 20. Why Use Asynchronous Backend Tasks?
+
+Asynchronous backend tasks are usually used to run **computationally intensive or long-running tasks asynchronously**.
+
+### Basic Architecture
+
+```text
+Client
+  |
+  v
+Front-End / Web Server
+  |
+  | Task
+  v
+Task Server
+  |
+  v
+Computationally Intensive Task
+```
+
+The task server performs the expensive operation separately.
+
+---
+
+# 21. Front-End Server and Task Server
+
+A system can have:
+
+```text
+             Client
+                |
+                v
+         Front-End Server
+                |
+                v
+           Task Server
+                |
+                v
+        Heavy Computation
+```
+
+The front-end server handles the user's request.
+
+The task server handles computationally intensive work.
+
+---
+
+# 22. Asynchronous Notification
+
+The client does not necessarily have to wait for the task to finish.
+
+For example:
 
 ```text
 Client
   |
   | Request
   v
+Front-End Server
+  |
+  | Hand Task
+  v
+Task Server
+  |
+  | Task running...
+  |
+  +--------------------+
+                       |
+                       v
+                 Notify Client
+```
+
+The client can be notified asynchronously after the task is completed.
+
+---
+
+# 23. Important Quiz Concept: Does the Client Always Wait?
+
+### Incorrect statement
+
+> The user/client only gets the response back after the task is completed.
+
+**FALSE** for the asynchronous backend task architecture being discussed.
+
+The purpose of asynchronous processing is that the client does not necessarily need to wait for the long-running task to complete.
+
+The task can be handed over to a task server.
+
+---
+
+# 24. Synchronous vs Asynchronous
+
+## Synchronous
+
+The client waits for the operation to complete.
+
+```text
+Client
+  |
+  v
 Server
   |
-  | Processing
-  |
-  | Client waits
+  v
+Long Task
   |
   v
 Response
 ```
 
-If the request takes a long time, the client has to wait for the entire operation.
+The response comes after the task finishes.
 
 ---
 
-# 32. Bank Counter Analogy
+## Asynchronous
 
-A blocking server is similar to a bank with only one cash counter.
-
-```text
-Customer 1 → Cashier
-Customer 2 → WAIT
-Customer 3 → WAIT
-Customer 4 → WAIT
-```
-
-If Customer 1 takes a long time, everyone else has to wait.
-
-With multiple cash counters:
+The task can be handed off and completed later.
 
 ```text
-Customer 1 → Counter 1
-Customer 2 → Counter 2
-Customer 3 → Counter 3
-Customer 4 → Counter 4
-```
-
-other customers can continue even if one customer's transaction takes longer.
-
----
-
-# 33. Long-Running Tasks
-
-A **long-running task** is a task that takes significant time to complete.
-
-Example from the lecture:
-
-> A user uploads a photograph and the server performs face detection and face recognition.
-
-The server may need to:
-
-1. Receive the photograph.
-2. Detect faces.
-3. Match faces against a known database.
-4. Alert the user when a match is found.
-
-This can be a computationally intensive task.
-
----
-
-# 34. Long-Running Task + Blocking Server
-
-Suppose the web server directly performs face recognition in blocking mode.
-
-```text
-User uploads photo
-       |
-       v
-Web Server
-       |
-       v
-Face Recognition
-       |
-       | Long processing
-       v
-Result
-```
-
-The user must wait until the computation finishes.
-
-The browser may display something such as:
-
-```text
-Loading...
-Loading...
-Loading...
-Loading...
-```
-
-The user has little or no useful interactivity during this period.
-
----
-
-# 35. Long-Running Task + Non-Threaded Server
-
-If the server is also non-threaded:
-
-```text
-User 1 → Long Face Recognition
-                 |
-                 | Server blocked
-                 |
-User 2 → WAIT
-User 3 → WAIT
-User 4 → WAIT
-```
-
-Only one request can effectively be handled at a time.
-
-A large request can therefore affect all other users.
-
----
-
-# 36. Long-Running Task + Threaded Server
-
-Threading allows multiple users to submit requests.
-
-However, suppose many users upload photographs simultaneously:
-
-```text
-1000 Users
-    |
-    v
-1000 Long-Running Tasks
-    |
-    v
-1000 Threads
-```
-
-The server may experience:
-
-- High memory usage
-- High CPU usage
-- Too much thread scheduling
-- Slow performance
-- Sluggish responses
-
-Therefore, simply using threads is not necessarily the best solution for computationally intensive tasks.
-
----
-
-# 37. Why Are Long-Running Tasks a Problem?
-
-The main problem is that some tasks are:
-
-- Computationally intensive
-- Time-consuming
-- Resource-intensive
-
-Examples include:
-
-- Face recognition
-- Image processing
-- Other heavy computations
-
-The important question is:
-
-> **Should a web server directly run compute-intensive tasks?**
-
----
-
-# 38. Separating Web Servers and Compute Servers
-
-Instead of making the web server perform heavy computation directly, separate the responsibilities.
-
-### Direct Approach
-
-```text
-User
+Client
   |
   v
 Web Server
   |
   v
-Heavy Computation
-```
-
-### Better Approach
-
-```text
-User
-  |
-  v
-Web Server
-  |
-  | Dispatch Task
-  v
-Compute / Task Server
-  |
-  v
-Heavy Computation
-```
-
-The web server focuses on application logic while another server performs the expensive computation.
-
----
-
-# 39. Role of the Web Server
-
-The web server can focus on:
-
-- Receiving HTTP requests
-- Handling application logic
-- Returning HTML
-- Handling uploaded data
-- Dispatching long-running tasks
-
-Instead of doing the heavy computation itself.
-
----
-
-# 40. Role of the Compute Server
-
-The compute server focuses on:
-
-- Computationally intensive operations
-- Specialized processing
-- Long-running tasks
-
-For example:
-
-```text
-Web Server
-     |
-     +----> Face Recognition Server
-     |
-     +----> Image Processing Server
-     |
-     +----> Other Compute Server
-```
-
----
-
-# 41. Specialized Compute Servers
-
-A specialized compute server may have:
-
-- Large amounts of memory
-- Specialized hardware
-- Resources optimized for a particular computation
-
-For example:
-
-```text
-Web Server
-     |
-     v
-Face Recognition Server
-     |
-     v
-Specialized Hardware
-```
-
-This allows the computation to be performed more efficiently.
-
----
-
-# 42. Independent Scaling
-
-The web front end and compute servers can be scaled independently.
-
-Suppose many users suddenly upload photographs.
-
-Instead of adding many front-end servers, we may increase the number of compute workers:
-
-```text
-                Web Server
-                    |
-                    v
-                Task System
-              /      |      \
-             v       v       v
-         Worker 1 Worker 2 Worker 3
-```
-
-The web server can remain focused on accepting requests and dispatching tasks.
-
----
-
-# 43. Task Server
-
-This leads to the concept of a **task server**.
-
-A task server is separate from the web server and is responsible for performing tasks.
-
-```text
-Web Server
-    |
-    | Task
-    v
-Task Server
-    |
-    v
-Computation
-```
-
-Important questions include:
-
-- How should the web server communicate with compute servers?
-- How should they coordinate their activities?
-- How should tasks be distributed?
-- How can the system automatically scale?
-
----
-
-# 44. Asynchronous Task Frameworks
-
-This leads to the idea of **asynchronous task frameworks**.
-
-The goals are:
-
-1. Allow the user/application to define a set of tasks.
-2. Allow the web server to dispatch tasks for execution later.
-3. Allow tasks to complete asynchronously.
-4. Allow results to be updated or collected later.
-
-### Basic Architecture
-
-```text
-Web Server
-    |
-    | Dispatch Task
-    v
-Task System
-    |
-    v
-Worker
-    |
-    v
-Long-Running Task
-    |
-    v
-Result Later
-```
-
-The important idea is that the web server does not have to wait for the long-running task to finish.
-
----
-
-# 45. Asynchronous Completion
-
-Suppose the web server receives a task:
-
-```text
-"Process this image."
-```
-
-Instead of waiting:
-
-```text
-Web Server
-    |
-    v
-Process Image
-    |
-    | Wait
-    v
-Return Response
-```
-
-it can dispatch the task:
-
-```text
-Web Server
-    |
-    v
-Dispatch Task
-    |
-    v
-Continue / Respond
-```
-
-Meanwhile:
-
-```text
-Worker
-    |
-    v
-Process Image
-    |
-    v
-Complete Later
-```
-
----
-
-# 46. When Should Asynchronous Tasks Be Used?
-
-The main rule is:
-
-> **Use asynchronous tasks when the response to the user does not depend on the execution of the task.**
-
-In other words, the application should be able to respond or continue without immediately needing the task's result.
-
----
-
-# 47. Example: Sending an Email
-
-Suppose a user submits a form.
-
-The application needs to send a confirmation email.
-
-The web server can dispatch the email task:
-
-```text
-User submits form
-       |
-       v
-Web Server
-       |
-       v
-Queue Email Task
-       |
-       +--------------------> Immediate Response
-       |
-       v
-Email / SMTP System
-       |
-       v
-Email Sent
-```
-
-The email may first sit in a queue.
-
-The SMTP server can later determine:
-
-- Where to send the email
-- How to send it
-- Other details required for delivery
-
----
-
-# 48. Why Email Is a Good Example
-
-The user does not necessarily need to wait for the actual SMTP operation to finish before the web page responds.
-
-The application can display:
-
-```text
-"Email has been sent."
-```
-
-and the actual delivery can happen in the background.
-
-Later, the application may indicate that the transaction failed if the email could not be sent.
-
----
-
-# 49. When Should Asynchronous Tasks NOT Be Used?
-
-Suppose the application needs an API response to update something on the screen.
-
-```text
-Request
-   |
-   v
-API Fetch
-   |
-   v
-Wait for Data
-   |
-   v
-Update Screen
-```
-
-Here, the application needs the result before it can continue.
-
-Therefore, simply handing the operation off as an independent background task does not solve the problem.
-
----
-
-# 50. Frontend `async` vs Backend Asynchronous Tasks
-
-The lecture emphasizes that the asynchronous task concept discussed here is **not the same as using `async` on the frontend**.
-
-Frontend frameworks such as Vue can perform asynchronous operations.
-
-For example:
-
-```text
-Browser
-   |
-   v
-API Fetch
-   |
-   v
-Data Arrives
-   |
-   v
-Update UI
-```
-
-The purpose is often to maintain UI interactivity while waiting for the API response.
-
----
-
-# 51. Backend Asynchronous Tasks
-
-The asynchronous tasks discussed in this lecture are **backend tasks**.
-
-They can be much longer-running and more computationally intensive.
-
-```text
-Web Server
-    |
-    v
-Dispatch Task
-    |
-    v
-Continue
-    |
-    v
-Worker
-    |
-    v
-Long-Running Computation
-    |
-    v
-Result Collected Later
-```
-
-### Key Difference
-
-```text
-Frontend async
-→ Often used to avoid blocking UI interaction.
-
-Backend asynchronous task
-→ Used to hand off potentially long-running backend work.
-```
-
----
-
-# 52. API Fetch vs Long-Running Backend Task
-
-### Frontend API Fetch
-
-```text
-API Request
-    |
-    v
-Wait for Response
-    |
-    v
-Update UI
-```
-
-The data is expected to return reasonably quickly.
-
-### Long-Running Backend Task
-
-```text
 Submit Task
-    |
-    v
-Task Worker
-    |
-    v
-Long Computation
-    |
-    v
-Result Later
+  |
+  +-------> Immediate Response
+  |
+  v
+Task Server
+  |
+  v
+Long Task
+  |
+  v
+Result / Notification Later
 ```
-
-The computation may take much longer.
 
 ---
 
-# 53. Message Queues
+# 25. Important Condition for Asynchronous Tasks
 
-Once the web server and compute servers are separated, they need a way to communicate.
+Asynchronous processing is especially useful when the immediate response does **not** depend on the result of the long-running task.
 
-This introduces **message queues** and **brokers**.
+For example:
 
-A message queue can transfer tasks from the web server to task-processing servers.
+```text
+Submit Request
+      |
+      v
+Queue Task
+      |
+      v
+Tell Client "Task Submitted"
+      |
+      v
+Worker Performs Task
+```
+
+The user does not need to wait for the entire computation.
+
+---
+
+# 26. Example: Sending an Email
+
+Suppose a user submits a form and an email needs to be sent.
+
+The application can:
+
+```text
+User
+ |
+ v
+Web Server
+ |
+ v
+Submit Email Task
+ |
+ +------> Respond to User
+ |
+ v
+Task Worker
+ |
+ v
+Send Email
+```
+
+The email operation can happen asynchronously.
+
+---
+
+# 27. Front-End Server and Task Server Can Be Separate
+
+The architecture can have:
+
+```text
+               Client
+                  |
+                  v
+          +---------------+
+          | Front-End     |
+          | Server        |
+          +-------+-------+
+                  |
+                  v
+          +---------------+
+          | Task Server   |
+          +-------+-------+
+                  |
+                  v
+          Computational
+             Task
+```
+
+This allows the front-end server to focus on serving clients while the task server focuses on computationally intensive work.
+
+---
+
+# 28. Different Programming Languages
+
+The **Web Server and Task Server do not need to be implemented in the same programming language**.
+
+For example:
+
+```text
+Python Web Server
+       |
+       v
+C++ Task Server
+```
+
+Another possibility:
+
+```text
+Python Web Server
+       |
+       v
+Java Task Server
+```
+
+Another:
+
+```text
+Python Web Server
+       |
+       v
+Go Task Server
+```
+
+The components communicate through an appropriate communication mechanism.
+
+---
+
+# 29. Important Quiz Concept: Same Language?
+
+### Statement
+
+> The Web Server and the task server need to be implemented in the same language.
+
+### Correct Answer
+
+**FALSE**
+
+They can be implemented in different programming languages.
+
+For example:
+
+```text
+Web Server → Python
+Task Server → C++
+```
+
+---
+
+# 30. Message Queues
+
+The web server and task server need a mechanism to communicate.
+
+A **message queue** can be used for this purpose.
 
 ```text
 Web Server
      |
      | Task Message
      v
-+----------------+
-| Message Queue  |
-| / Broker       |
-+-------+--------+
-        |
-        v
-   Task Worker
+Message Queue
+     |
+     v
+Task Server
 ```
 
-A message could contain information such as:
+A message might contain information such as:
 
 ```text
 "Process this image."
@@ -1502,183 +797,272 @@ A message could contain information such as:
 
 ---
 
-# 54. Message Broker
+# 31. Message Broker
 
-A **message broker** is responsible for transferring messages between:
-
-- The requester
-- Servers capable of performing the requested task
-
-Conceptually:
+A **message broker** acts as an intermediary between components.
 
 ```text
-Requester
-    |
-    | Task Message
-    v
+Web Server
+     |
+     | Message
+     v
 Message Broker
-    |
-    | Task Message
-    v
-Worker
+     |
+     | Message
+     v
+Task Worker
 ```
 
-The broker acts as an intermediary between the components.
+The broker can receive messages from the web server and deliver them to workers.
 
 ---
 
-# 55. Collecting Results
+# 32. Task Queue
 
-The system must also deal with the results produced by workers.
+A task queue stores tasks waiting to be processed.
+
+For example:
 
 ```text
-             TASK
-Web Server ----------> Queue ----------> Worker
-                                           |
-                                           v
-                                      Computation
-                                           |
-                                           v
-                                         Result
-                                           |
-                                           v
-Web Server <---------- Queue <---------- Worker
+Web Server
+    |
+    v
++----------------+
+| Task Queue     |
++----------------+
+| Task 1         |
+| Task 2         |
+| Task 3         |
+| Task 4         |
++----------------+
+       |
+       v
+    Worker
 ```
 
-The overall system therefore needs to manage:
-
-- Task submission
-- Task execution
-- Communication
-- Result collection
-- Coordination
+The worker processes tasks from the queue.
 
 ---
 
-# 56. Execution Systems
+# 33. Multiple Workers
 
-Another question is:
+Multiple workers can process tasks.
 
-> How should the tasks actually be executed?
+```text
+              Task Queue
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+   Worker 1   Worker 2   Worker 3
+       |          |          |
+       v          v          v
+    Task A     Task B     Task C
+```
 
-The lecture mentions:
-
-- **Threads**
-- **Coroutines**
-- **Greenlets**
-
-Coroutines and greenlets can be lighter than operating-system threads in the contexts discussed in the lecture.
-
-The overall goal is to introduce some form of:
-
-> **Concurrency**
-
-into the execution system.
+This allows the task-processing system to handle more work.
 
 ---
 
-# 57. Threads
+# 34. Distributed Systems
 
-A thread is an execution unit that can allow a task to run concurrently with other tasks.
+When different components of an application run on different machines or systems, we can have a **distributed system**.
+
+For example:
+
+```text
+                Web Server
+                    |
+                    v
+              Message Broker
+               /          \
+              v            v
+          Worker 1      Worker 2
+              |            |
+              v            v
+           Task A       Task B
+```
+
+The components communicate over a network.
+
+---
+
+# 35. Challenges of Distributed Systems
+
+Distributed systems introduce additional challenges.
+
+Important challenges include:
+
+- Deadlocks
+- Handling failures
+- Real-time failure handling
+- Security
+
+---
+
+# 36. Deadlocks
+
+A **deadlock** can occur when components wait for each other in such a way that none of them can continue.
 
 Conceptually:
 
 ```text
-Request 1 → Thread 1
-Request 2 → Thread 2
-Request 3 → Thread 3
+Process A
+   |
+   | Waiting for B
+   v
+Process B
+   |
+   | Waiting for A
+   v
+Process A
 ```
 
-The operating system manages the execution of these threads.
+Both are waiting.
+
+Therefore, neither can proceed.
 
 ---
 
-# 58. Coroutines
+# 37. Failure Handling
+
+Distributed systems can experience failures.
+
+For example:
+
+```text
+Web Server
+    |
+    v
+Task Server
+    X
+   FAILED
+```
+
+The system needs to deal with situations such as:
+
+- A worker becoming unavailable
+- A server crashing
+- A network failure
+- A task failing
+
+Handling failures is therefore an important challenge in distributed systems.
+
+---
+
+# 38. Security
+
+Distributed systems communicate over networks.
+
+Therefore, security becomes important.
+
+Possible concerns include:
+
+- Unauthorized access
+- Authentication
+- Communication security
+- Protecting messages
+- Protecting services
+
+Security is therefore another challenge of distributed systems.
+
+---
+
+# 39. Quiz Concept: Distributed System Challenges
+
+### Question
+
+> What are the potential challenges of a distributed system?
+
+Possible challenges include:
+
+- Deadlocks
+- Handling failures in a real-time distributed system
+- Security
+
+Therefore:
+
+```text
+Deadlocks
+     +
+Failure Handling
+     +
+Security
+     ↓
+Distributed System Challenges
+```
+
+### MCQ Answer
+
+**All of the above**
+
+---
+
+# 40. Execution Mechanisms
+
+The task-processing system can use different mechanisms to execute tasks.
+
+Examples include:
+
+- Threads
+- Coroutines
+- Greenlets
+
+These mechanisms can be used to achieve concurrent execution.
+
+---
+
+# 41. Threads
+
+Threads provide a way to execute multiple tasks concurrently.
+
+```text
+Thread 1 → Task A
+Thread 2 → Task B
+Thread 3 → Task C
+```
+
+The operating system can schedule these threads.
+
+---
+
+# 42. Coroutines
 
 A **coroutine** is another mechanism for managing concurrent execution.
 
-In the context of this lecture, coroutines are mentioned as an alternative execution technique that can be lighter than creating operating-system threads.
+Coroutines can allow execution to be suspended and resumed.
 
----
-
-# 59. Greenlets
-
-**Greenlets** are also mentioned as a lightweight execution mechanism.
-
-They can be lighter and easier to set up and tear down than operating-system threads in the contexts discussed.
-
-The important overall idea is:
+Conceptually:
 
 ```text
-Threads
-Coroutines
-Greenlets
+Coroutine A
      |
+     | Pause
      v
-Concurrency
+Coroutine B
+     |
+     | Pause
+     v
+Coroutine A
 ```
+
+This can provide concurrency without requiring a separate operating-system thread for every task.
 
 ---
 
-# 60. Different Programming Languages
+# 43. Greenlets
 
-The component performing the actual task does not have to use the same programming language as the web server.
+**Greenlets** are another lightweight execution mechanism.
 
-For example:
+They are used for cooperative execution and can be lighter than operating-system threads in appropriate contexts.
 
-```text
-Python + Flask
-      |
-      v
-Task System
-      |
-      v
-C++ Worker
-```
-
-Another possibility:
-
-```text
-Python + Flask
-      |
-      v
-Java Worker
-```
-
-Another:
-
-```text
-Python + Flask
-      |
-      v
-Go Worker
-```
-
-The computational task can therefore be implemented in a language that is suitable for the task.
+The lecture introduces threads, coroutines, and greenlets as mechanisms related to concurrent task execution.
 
 ---
 
-# 61. Why Use Different Languages?
+# 44. Celery
 
-Different programming languages can be chosen based on the requirements of the computation.
-
-For example:
-
-```text
-Web Application
-→ Python / Flask
-
-Compute Worker
-→ C++ / Java / Go / etc.
-```
-
-The important point is that the web server and task-processing component do **not** need to be written in the same language.
-
----
-
-# 62. Celery
-
-The lecture introduces **Celery** as an example of a task-management system for Python.
+**Celery** is introduced as an example of a task-management system for Python.
 
 Conceptually:
 
@@ -1696,18 +1080,16 @@ Flask Web Application
  Long-Running Task
 ```
 
-Celery is an example of a system used to manage tasks outside the normal request-handling flow of a Python web application.
-
-The lecture indicates that Celery will be studied in more detail later.
+Celery allows tasks to be processed separately from the normal request-handling flow.
 
 ---
 
-# 63. Overall Architecture
+# 45. Overall Architecture
 
-The complete idea can be represented as:
+The complete architecture can be represented as:
 
 ```text
-                         USER
+                         CLIENT
                            |
                            | HTTP Request
                            v
@@ -1716,128 +1098,127 @@ The complete idea can be represented as:
                     |   Flask     |
                     +------+------+
                            |
-              +------------+------------+
-              |                         |
-         Quick Operation          Long-Running Task
-              |                         |
-              v                         v
-          Response                Message Queue
-                                        |
-                                        v
-                                 Task Worker(s)
-                                        |
-                                        v
-                                Heavy Computation
-                                        |
-                                        v
-                                  Result Later
+                           | Task
+                           v
+                    +-------------+
+                    |   Message   |
+                    | Queue/Broker|
+                    +------+------+
+                           |
+                +----------+----------+
+                |                     |
+                v                     v
+           Task Worker 1         Task Worker 2
+                |                     |
+                v                     v
+          Heavy Task A           Heavy Task B
+                |                     |
+                +----------+----------+
+                           |
+                           v
+                    Result / Notification
 ```
 
 ---
 
-# 64. Complete Request Processing
+# 46. Important Quiz Statements
 
-For a normal quick request:
+## Statement 1
 
-```text
-User
- |
- v
-Web Server
- |
- v
-Process Request
- |
- v
-Response
-```
+> Concurrency is achieved using context switching in a single-core environment.
 
-For a long-running task:
+**TRUE**
 
 ```text
-User
- |
- v
-Web Server
- |
- v
-Dispatch Task
- |
- v
-Immediate Response / Continue
- |
- v
-Task Queue
- |
- v
-Worker
- |
- v
-Long Computation
- |
- v
-Result Later
+Single Core
+    |
+    +--> Task A
+    |
+    +--> Context Switch
+    |
+    +--> Task B
 ```
 
 ---
 
-# 65. Important Comparison: Non-Threaded vs Threaded
+## Statement 2
 
-### Non-Threaded
+> In concurrency, one thread must be completed before another thread starts.
 
-```text
-Request 1 → Finish
-              |
-              v
-          Request 2 → Finish
-                        |
-                        v
-                    Request 3
-```
+**FALSE**
 
-### Threaded
+Concurrent threads can overlap in execution.
 
-```text
-Request 1 → Thread 1
-Request 2 → Thread 2
-Request 3 → Thread 3
-```
+---
 
-### Main Difference
+## Statement 3
+
+> In parallelism, multiple threads can be executed at the same time on multiple processors.
+
+**TRUE**
 
 ```text
-Non-threaded
-→ Requests are handled sequentially.
-
-Threaded
-→ Multiple requests can be handled concurrently.
+Processor 1 → Thread A
+Processor 2 → Thread B
 ```
 
 ---
 
-# 66. Important Comparison: Concurrency vs Parallelism
+## Statement 4
 
-### Concurrency
+> Asynchronous backend tasks are usually used to run computationally intensive tasks asynchronously.
+
+**TRUE**
+
+---
+
+## Statement 5
+
+> One front-end server can hand computationally intensive tasks over to a task server and notify the client asynchronously.
+
+**TRUE**
+
+---
+
+## Statement 6
+
+> The client always gets the response only after the asynchronous task is completed.
+
+**FALSE**
+
+The task can be processed asynchronously.
+
+---
+
+## Statement 7
+
+> The Web Server and Task Server must use the same programming language.
+
+**FALSE**
+
+They can use different languages.
+
+---
+
+## Statement 8
+
+> Deadlocks, failure handling, and security can be challenges in distributed systems.
+
+**TRUE**
+
+---
+
+# 47. Common MCQ Traps
+
+## Trap 1: Concurrency = Parallelism
+
+**Wrong**
 
 ```text
-Task A → 1 ms
-Task B → 1 ms
-Task A → 1 ms
-Task B → 1 ms
+Concurrency = Parallelism
 ```
 
-Tasks make progress during overlapping periods.
-
-### Parallelism
-
-```text
-CPU 1 → Task A
-CPU 2 → Task B
-```
-
-Tasks are physically executing at the same time.
-
-### Remember
+Correct:
 
 ```text
 Concurrency != Parallelism
@@ -1845,336 +1226,256 @@ Concurrency != Parallelism
 
 ---
 
-# 67. Important Comparison: Frontend Async vs Backend Async
+## Trap 2: Concurrency Requires Multiple Cores
 
-### Frontend Async
+**Wrong**
 
-```text
-Browser
-   |
-   v
-API Request
-   |
-   v
-Wait
-   |
-   v
-Data
-   |
-   v
-Update UI
-```
-
-### Backend Async Task
-
-```text
-Web Server
-   |
-   v
-Dispatch Task
-   |
-   v
-Continue
-   |
-   v
-Worker
-   |
-   v
-Long Computation
-   |
-   v
-Result Later
-```
+Concurrency can happen on a single core through context switching.
 
 ---
 
-# 68. Important Comparison: Web Server vs Task Worker
+## Trap 3: Concurrent Threads Must Run at Exactly the Same Time
 
-### Web Server
+**Wrong**
 
-Responsible for:
-
-- HTTP requests
-- Application logic
-- Returning responses
-- Dispatching tasks
-
-### Task Worker
-
-Responsible for:
-
-- Long-running tasks
-- Computationally intensive work
-- Processing tasks received from the task system
-- Producing results
+That describes parallelism more closely.
 
 ---
 
-# 69. Important Comparison: Blocking vs Asynchronous Task
+## Trap 4: One Thread Must Finish Before Another Starts
 
-### Blocking
+**Wrong**
 
-```text
-Request
-   |
-   v
-Long Task
-   |
-   | Wait
-   v
-Response
-```
-
-### Asynchronous
-
-```text
-Request
-   |
-   v
-Dispatch Long Task
-   |
-   v
-Continue / Respond
-```
-
-Meanwhile:
-
-```text
-Worker
-   |
-   v
-Long Task
-   |
-   v
-Result Later
-```
+Concurrent threads can overlap.
 
 ---
 
-# 70. Exam-Focused Points
+## Trap 5: Asynchronous Means the Client Always Waits
 
-## ⭐ Point 1: Basic Web Server
+**Wrong**
 
-A basic web server:
+The purpose of asynchronous task processing is to allow the task to execute separately.
+
+---
+
+## Trap 6: Web Server and Task Server Must Use the Same Language
+
+**Wrong**
+
+They can be implemented in different languages.
+
+---
+
+## Trap 7: Distributed Systems Only Have Network Problems
+
+**Wrong**
+
+Distributed systems can face:
+
+- Deadlocks
+- Failures
+- Security issues
+- Other coordination problems
+
+---
+
+# 48. High-Priority Concepts for Quiz
+
+If you are revising quickly, prioritize these concepts:
+
+### 1. Concurrency
 
 ```text
-Listen
-   ↓
-Receive Request
-   ↓
-Process Request
-   ↓
-Generate Response
-   ↓
-Send Response
+Multiple tasks can make progress.
+```
+
+### 2. Context Switching
+
+```text
+CPU switches between tasks.
+```
+
+### 3. Single-Core Concurrency
+
+```text
+A single core can still provide concurrency.
+```
+
+### 4. Parallelism
+
+```text
+Multiple tasks execute simultaneously.
+```
+
+### 5. Concurrency vs Parallelism
+
+```text
+Concurrency → overlapping progress
+Parallelism → simultaneous execution
+```
+
+### 6. Asynchronous Backend Tasks
+
+```text
+Long / computationally intensive work
+        ↓
+Task Server
+        ↓
+Execute asynchronously
+```
+
+### 7. Task Server
+
+```text
+Web Server → Task Server
+```
+
+### 8. Different Languages
+
+```text
+Web Server → Python
+Task Server → C++ / Java / Go
+```
+
+### 9. Distributed System Challenges
+
+```text
+Deadlocks
+Failures
+Security
 ```
 
 ---
 
-## ⭐ Point 2: Port
+# 49. Quick Revision Table
 
-A port identifies the destination for network communication so that the operating system can deliver the communication to the appropriate application.
-
----
-
-## ⭐ Point 3: Non-Threaded Server
-
-A non-threaded server effectively handles requests one at a time.
-
-One request can block other requests.
-
----
-
-## ⭐ Point 4: Threaded Server
-
-A threaded server can accept and handle multiple requests concurrently using separate threads.
-
----
-
-## ⭐ Point 5: Threads Consume Resources
-
-Threads consume:
-
-- Memory
-- CPU time
-- Operating-system scheduling resources
+| Concept | Meaning |
+|---|---|
+| Web Server | Handles HTTP requests and responses |
+| Port | Identifies where network communication should be delivered |
+| Non-threaded Server | Handles requests sequentially |
+| Threaded Server | Handles multiple requests using threads |
+| Thread | Unit of execution |
+| Concurrency | Multiple tasks can make progress during overlapping periods |
+| Context Switching | Switching CPU execution between tasks |
+| Parallelism | Multiple tasks execute simultaneously |
+| Task Server | Handles long-running/computationally intensive tasks |
+| Asynchronous Task | Task executed separately from the immediate request-response flow |
+| Message Queue | Holds/transfers tasks between components |
+| Message Broker | Acts as an intermediary for messages |
+| Worker | Executes tasks |
+| Distributed System | System whose components communicate across machines/networks |
+| Celery | Python task-management system |
 
 ---
 
-## ⭐ Point 6: Concurrency
-
-Concurrency means multiple tasks can make progress during overlapping periods.
-
----
-
-## ⭐ Point 7: Parallelism
-
-Parallelism means multiple tasks physically execute at the same time using multiple processing resources.
-
----
-
-## ⭐ Point 8: Most Important Distinction
-
-> **Threads imply concurrency, but threads do not automatically imply parallelism.**
-
----
-
-## ⭐ Point 9: Long-Running Tasks
-
-Long-running computational tasks can block or overload a web server.
-
----
-
-## ⭐ Point 10: Why Threading Alone Is Not Enough
-
-Threading allows multiple tasks to run concurrently, but a large number of computationally intensive tasks can consume too many resources.
-
----
-
-## ⭐ Point 11: Separate Compute Servers
-
-Heavy computation can be moved from the web server to specialized task/compute servers.
-
----
-
-## ⭐ Point 12: Asynchronous Tasks
-
-Asynchronous tasks are useful when the immediate response to the user does not depend on the completion of the task.
-
----
-
-## ⭐ Point 13: Message Queues
-
-Message queues and brokers provide a way for the web server and task-processing workers to communicate.
-
----
-
-## ⭐ Point 14: Different Languages
-
-The web server and task workers do not have to use the same programming language.
-
----
-
-## ⭐ Point 15: Celery
-
-Celery is introduced as an example of a **task-management system for Python**.
-
----
-
-# 71. One-Minute Revision
-
-Remember this complete chain:
+# 50. One-Minute Revision
 
 ```text
-Web Server
+WEB SERVER
     |
     v
-Multiple Requests
+Receives Requests
     |
     v
 Blocking Problem
     |
-    v
-Threaded Server
-    |
-    v
-Concurrency
-    |
-    v
-Threads Consume Resources
-    |
-    v
-Long-Running Tasks
-    |
-    v
-Web Server Can Become Overloaded
-    |
-    v
-Separate Task Workers
-    |
-    v
-Asynchronous Tasks
-    |
-    v
-Message Queues / Brokers
-    |
-    v
-Task Execution
-    |
-    v
-Celery
+    +----------------------+
+    |                      |
+    v                      v
+Non-Threaded           Threaded
+    |                      |
+    v                      v
+Sequential            Concurrent
+                           |
+                           v
+                    Threads / Context
+                       Switching
+                           |
+                           v
+                     Concurrency
+                           |
+                           +----------------+
+                           |                |
+                           v                v
+                     Single Core       Multiple Cores
+                           |                |
+                           v                v
+                     Concurrency       Parallelism
+```
+
+For long-running tasks:
+
+```text
+Client
+   |
+   v
+Web Server
+   |
+   v
+Task Queue / Broker
+   |
+   v
+Task Server / Worker
+   |
+   v
+Computationally Intensive Task
+   |
+   v
+Result / Notification
 ```
 
 ---
 
-# 72. Final Takeaways
+# 51. Final Exam Checklist
 
-The central idea of this lecture is:
+Before attempting the quiz, make sure you can answer these without hesitation:
 
-> **A web server should not unnecessarily perform long-running computational tasks itself.**
+- What is a web server?
+- What does it mean for a server to listen on a port?
+- What is a non-threaded server?
+- What is a threaded server?
+- Why can a blocking server cause problems?
+- Why do threads consume resources?
+- What is concurrency?
+- What is context switching?
+- Can concurrency happen on a single-core CPU?
+- What is parallelism?
+- What is the difference between concurrency and parallelism?
+- What are long-running computational tasks?
+- Why can threading alone be insufficient for heavy tasks?
+- What is an asynchronous backend task?
+- Why use a task server?
+- Does the client always have to wait for an asynchronous task?
+- Can the web server and task server use different programming languages?
+- What is a message queue?
+- What is a message broker?
+- What is a distributed system?
+- What are the challenges of distributed systems?
+- What are deadlocks?
+- Why is failure handling important?
+- Why is security important?
+- What are threads, coroutines, and greenlets?
+- What is Celery?
 
-Instead, the web server can dispatch the task to a separate task-processing system.
+---
 
-```text
-Web Server
-    |
-    v
-Accept Request
-    |
-    v
-Dispatch Long Task
-    |
-    v
-Respond / Continue
-    |
-    v
-Task Queue
-    |
-    v
-Worker
-    |
-    v
-Heavy Computation
-    |
-    v
-Result Collected Later
-```
+# 52. Most Important Statements to Memorize
 
-### Key Concepts to Remember
+> **Concurrency can be achieved using context switching even in a single-core environment.**
 
-- **Web Server**
-- **Port**
-- **TCP**
-- **HTTP Request**
-- **HTTP Response**
-- **Flask**
-- **Blocking Server**
-- **Non-Threaded Server**
-- **Threaded Server**
-- **Threads**
-- **Concurrency**
-- **Parallelism**
-- **Time Multiplexing**
-- **Long-Running Tasks**
-- **Compute-Intensive Tasks**
-- **Task Server**
-- **Compute Server**
-- **Asynchronous Tasks**
-- **Message Queue**
-- **Message Broker**
-- **Workers**
-- **Coroutines**
-- **Greenlets**
-- **Celery**
+> **In concurrency, one thread does not have to complete before another thread starts.**
 
-### Core Idea
+> **Parallelism allows multiple threads to execute at the same time on multiple processors.**
 
-```text
-Fast / Normal Work
-→ Web Server handles it directly
+> **Concurrency and parallelism are not the same.**
 
-Long / Heavy Work
-→ Web Server dispatches it
-→ Worker performs it
-→ Result is collected later
-```
+> **Asynchronous backend tasks are useful for long-running or computationally intensive work.**
+
+> **A front-end server can hand computationally intensive tasks over to a task server and notify the client asynchronously.**
+
+> **The client does not necessarily have to wait for the task to complete before receiving a response.**
+
+> **The Web Server and Task Server do not need to be implemented in the same programming language.**
+
+> **Distributed systems can face challenges such as deadlocks, failure handling, and security.**
