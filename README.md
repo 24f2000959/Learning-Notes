@@ -1,11 +1,8 @@
 # Basic unicode characters : 
 ```text
-Vertical line
-│
-Middle branch
-├──
-Last branch
-└──
+Vertical line --> │
+Middle branch --> ├──
+Last branch --> └──
 ```
 # Topics
 ## 1. appdev2 : 6-sep-2026
