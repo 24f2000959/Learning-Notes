@@ -1,7 +1,25 @@
-appdev2:6-sep-2026
-  |-------> week-09 (done)
-  |-------> week-10 (pending)
+# Basic unicode characters : 
+```text
+Vertical line
+│
+Middle branch
+├──
+Last branch
+└──
+```
+# Topics
+## 1. appdev2 : 6-sep-2026
+```markdown
+│
+├──week-09 (done)
+│
+└──week-10 (pending)
+```
 
-
-  React:
-   |------>
+## 2. React:
+```text
+│
+├──
+│
+└──
+```
