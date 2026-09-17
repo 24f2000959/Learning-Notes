@@ -36,3 +36,8 @@ df.corr()['TargetColumn']
 **-1** = highly uncorrelated 
 
 **1** = highly correlated 
+
+
+# EDA(exploaritary data analysis)
+## Univariate analysis (single variable analysis)
+
