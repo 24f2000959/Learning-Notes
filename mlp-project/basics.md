@@ -45,4 +45,7 @@ df.corr()['TargetColumn']
 
 # 2. EDA(exploaritary data analysis)
 ## 2.1 Univariate analysis (single variable analysis)
+1 variable = 1 column
+
+2 variable = 2 column
 
