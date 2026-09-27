@@ -101,4 +101,209 @@ torch.float64
 #`[[[` --> its 3-dimensional tensor 
 ```
 
-## 1.2 Tensor(indexing and slicing) 
+## 1.2 Tensor(indexing or slicing)  and flip(), clone() methods
+### 1.2.1 slicing/indexing 3-dimensional tensor 
+```python
+t = torch.tensor([[[1, 2, 3],
+                   [3, 4, 6]],
+
+                  [[1, 2, 5],
+                   [3, 4, 9]]], dtype=torch.float64)
+
+print(t[0, 0, 1])
+    """
+        0 --> first matrix
+        0 --> first raw
+        1 --> 2nd column
+    """
+
+
+print(t[1, 1, -1].item())
+    """
+        1 --> 2nd matrix
+        1 --> 2nd raw
+        -1 --> last column
+        .items() --> prints only number
+    """
+```
+output :
+```text
+tensor(2., dtype=torch.float64)
+9.0
+```
+### 1.2.2 slicing/indexing two 3-dimensional tensor (or 4-dimensinal tensor)
+```python
+t = torch.tensor([[[1, 2, 3],
+                   [2, 4, 1]],
+
+                  [[6, 5, 8],
+                   [4, 7, 3]],
+
+                  [[6, 5, 3],
+                   [3, 6, 3]],
+
+                  [[1, 2, 5],
+                   [3, 4, 9]]], dtype=torch.float64)
+
+
+print(t[0, 1, 0, 0])
+  """
+      0 --> firts tensor
+      1 --> 2nd matrix
+      0 --> first row
+      0 --> first column
+  """
+
+
+print(t[-1, 1, 0, -1])
+  """
+      -1 --> last tensor
+      1 --> 2nd matrix
+      0 --> first row
+      -1 --> last column
+  """
+```
+output :
+```
+tensor(6., dtype=torch.float64)
+tensor(5., dtype=torch.float64)
+```
+
+### 1.2.3 slicing/indexing 2-dimensional tensor
+- `t[row_slice, column_slice]`
+- In general `start:stop:step`
+```python
+# slicing on a 2D tensor
+t = torch.tensor([[0, 1, 2, 3],
+                   [4, 5, 6, 7],
+                   [8, 9, 10, 11]])
+
+# select 2nd row to last row, all columns
+print(t[1:, :])
+
+# select 2nd row to last row, all column except last column
+#similar to python **start:stop:step** is excluded 
+print(t[1:, :-1])
+
+# select 1st and 3rd row, 2nd and 4th column
+print(t[::2, 1::2])
+```
+output :
+```
+# select 2nd row to last row, all columns
+t = torch.tensor([[4, 5, 6, 7],
+                   [8, 9, 10, 11]])
+
+
+# select 2nd row to last row, all column except last column
+t = torch.tensor([[[4, 5, 6],
+                   [8, 9, 10]])
+
+
+# select 1st and 3rd row, 2nd and 4th column
+t = torch.tensor([[1, 3],
+                   [9, 11]])
+```
+
+### 1.2.3 flip() --> flipping rows and columns
+- **column flip -->** last column comes first and first column goes last
+- **row flip -->** last row comes first and first row goes last
+
+```python
+t = torch.tensor([[0, 1, 2, 3],
+                   [4, 5, 6, 7],
+                   [8, 9, 10, 11]])
+
+
+# row flip
+print(t.flip(dims=[0]))
+
+# columns flip
+print(t.flip(dims=[1]))
+
+# Both rows and columns flip
+print(t.flip(dims=[0, 1]))
+```
+output :
+```
+# row flip
+tensor([[ 8,  9, 10, 11],
+        [ 4,  5,  6,  7],
+        [ 0,  1,  2,  3]])
+
+
+# columns flip
+tensor([[ 3,  2,  1,  0],
+        [ 7,  6,  5,  4],
+        [11, 10,  9,  8]])
+
+# Both rows and columns flip
+tensor([[11, 10,  9,  8],
+        [ 7,  6,  5,  4],
+        [ 3,  2,  1,  0]])
+```
+
+### 1.2.4 Clone
+**why do we need clone ?**
+- sliced tensors share same storage storage
+- eg:
+```python
+# sliced tensors share storage
+t = torch.tensor([[0, 1, 2, 3],
+                   [4, 5, 6, 7],
+                   [8, 9, 10, 11]])
+
+s = t[0::2, 1::2]
+
+s[0, 1] = 999
+
+print(s)
+print(t)
+```
+output : 
+```
+tensor([[  1, 999],
+        [  9,  11]])
+
+tensor([[  0,   1,   2, 999],
+        [  4,   5,   6,   7],
+        [  8,   9,  10,  11]])
+```
+**- so clone method create a deep copy of the tensor .**
+**- so to prevent this we use .clone() method**
+```python
+s = t[0::2, 1::2].clone()
+```
+
+### 1.2.5 another method of slicing/indexing of 3-d tensor 
+```python
+t = torch.tensor([[[1, 2, 3],
+                   [2, 4, 1]],
+
+                  [[6, 5, 8],
+                   [4, 7, 3]],
+
+                  [[6, 5, 3],
+                   [3, 6, 3]],
+
+                  [[1, 2, 5],
+                   [3, 4, 9]]], dtype=torch.float64)
+
+# How to extract all 2's from tensor ?
+# lets first know all the position of 2's using basic method  
+# (0, 0, 0, 1), (0, 0, 1, 0), (1, 1, 0, 1)
+
+
+a1 = [0, 0, 1]
+a2 = [0, 0, 1]
+a3 = [0, 1, 0]
+a4 = [1, 0, 1]
+
+print([a1, a2, a3, a4])
+
+# indexing using list/1D array/1D tensor always returns a 1D tensor
+```
+output :
+```
+tensor([2., 2., 2.], dtype=torch.float64)
+```
