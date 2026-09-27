@@ -20,3 +20,12 @@ Last branch --> └──
 │
 └──
 ```
+
+## 3. genrative_ai:
+```text
+│
+├── ml_square:
+         ├── Tensore doubt:(slicing using list)
+         └──
+└── course:
+```
