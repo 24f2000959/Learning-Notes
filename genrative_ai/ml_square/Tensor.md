@@ -147,17 +147,21 @@ eg2: torch.tensor([[[[1, 2],
 ```
 
 ## summary
-<h3>1. 2-dimensional tensor = matrix</h3>
+<h3>1.) 2-dimensional tensor = matrix</h3>
 <div align="center">
       <img src="image/image_2.png">
 </div>
-<h3>2. 3-dimensional tensor = multiple-matrix</h3>
+<h3>2.) 3-dimensional tensor = multiple-matrix</h3>
 <div align="center">
       <img src="image/image_3.png">
 </div>
-<h3>3. 4-dimensional tensor = multiple-tensor-multiple-matrix</h3>
+<h3>3.) 4-dimensional tensor = multiple-tensor-multiple-matrix</h3>
 <div align="center">
       <img src="image/image_4.png">
+</div>
+<h3>4.) tricks to find dimension </h3>
+<div align="center">
+      <img src="image/image_5.png">
 </div>
 
 
