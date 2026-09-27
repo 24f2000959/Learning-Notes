@@ -146,6 +146,22 @@ eg2: torch.tensor([[[[1, 2],
 #`[[[[` --> its 4-dimensional tensor
 ```
 
+## summary
+<h3>1. 2-dimensional tensor = matrix</h3>
+<div align="center">
+      <img src="image/image_2.png">
+</div>
+<h3>2. 3-dimensional tensor = multiple-matrix</h3>
+<div align="center">
+      <img src="image/image_3.png">
+</div>
+<h3>3. 4-dimensional tensor = multiple-tensor-multiple-matrix</h3>
+<div align="center">
+      <img src="image/image_4.png">
+</div>
+
+
+
 ## 1.2 Tensor(indexing or slicing)  and flip(), clone() methods
 ### 1.2.1 slicing/indexing 3-dimensional tensor 
 ```python
