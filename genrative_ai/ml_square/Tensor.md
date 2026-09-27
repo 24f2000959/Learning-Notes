@@ -365,18 +365,18 @@ a2 = 1 dimension
 a3 = 2 dimension
 a4 = 4 dimension
 
-a1[0] = first tensor
-a2[0] = first matrix
-a3[0] = first row
-a4[1] = 2nd column
+a1[0] = 0 -> first tensor
+a2[0] = 0 -> first matrix
+a3[0] = 0 -> first row
+a4[0] = 1 -> 2nd column
 
 its same as t[0,0,0,1]
 
 
-a1[0] = first tensor
-a2[0] = first matrix
-a3[1] = 2nd row
-a4[0] = first column
+a1[1] = 0 -> first tensor
+a2[1] = 0 -> first matrix
+a3[1] = 1 -> 2nd row
+a4[1] = 0 -> first column
 
 its same as t[0,0,1,0]
 ```
