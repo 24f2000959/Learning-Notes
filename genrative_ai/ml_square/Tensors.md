@@ -37,15 +37,31 @@ print(m)
 print(m.ndim)
 
 
-# high-dimensional tensor
-t = torch.tensor([[[1, np.sqrt(2)],
-                   [3, 4.56]],
+# 3-dimensional tensor
+t = torch.tensor([[[1, 7],
+                   [3, 4]],
 
-                  [[2, np.sqrt(2)],
-                   [34, 8.54]]])
+                  [[2, 5],
+                   [4, 8]]])
 print(t)
 print(t.ndim)
 
+
+# 4-dimensional tensor
+t = torch.tensor([[[[1, 2],
+                    [7, 4]],
+
+                   [[2, 5],
+                    [9, 8]],
+
+                  [[[4, 6],
+                    [7, 2]],
+
+                   [[5, 9],
+                    [2, 5]]]])
+
+print(t)
+print(t.ndim)
 ```
 output:
 ```text
@@ -66,13 +82,29 @@ tensor([[1.0000, 1.4142],
 2
 
 
----high-dimensional tensor---
+---3-dimensional tensor---
 tensor([[[ 1.0000,  1.4142],
          [ 3.0000,  4.5600]],
 
         [[ 2.0000,  1.4142],
          [34.0000,  8.5400]]], dtype=torch.float64)
 3
+
+
+---4-dimensional tensor---
+t = torch.tensor([[[[1, 2],
+                    [7, 4]],
+
+                   [[2, 5],
+                    [9, 8]],
+
+                  [[[4, 6],
+                    [7, 2]],
+
+                   [[5, 9],
+                    [2, 5]]]])
+
+4
 ```
 
 ### Question: How to check the data type of the tensor?
@@ -93,12 +125,25 @@ torch.float64
 - The shape of the tensor can be known by using `.shape` attribute
 - count square brackets`[` to know the dimenstion
 ```python
-  eg : tensor([[[ 1.0000,  1.4142],
-               [ 3.0000,  4.5600]],
+  eg1: tensor([[[ 1.0000,  1.4142],
+                [ 3.0000,  4.5600]],
       
-              [[ 2.0000,  1.4142],
-               [34.0000,  8.5400]]],)
-#`[[[` --> its 3-dimensional tensor 
+               [[ 2.0000,  1.4142],
+                [34.0000,  8.5400]]],)
+#`[[[` --> its 3-dimensional tensor
+
+eg2: torch.tensor([[[[1, 2],
+                     [7, 4]],
+
+                    [[2, 5],
+                     [9, 8]],
+
+                   [[[4, 6],
+                     [7, 2]],
+
+                    [[5, 9],
+                     [2, 5]]]])
+#`[[[[` --> its 4-dimensional tensor
 ```
 
 ## 1.2 Tensor(indexing or slicing)  and flip(), clone() methods
@@ -133,17 +178,17 @@ tensor(2., dtype=torch.float64)
 ```
 ### 1.2.2 slicing/indexing two 3-dimensional tensor (or 4-dimensinal tensor)
 ```python
-t = torch.tensor([[[1, 2, 3],
-                   [2, 4, 1]],
+t = torch.tensor([[[[1, 2, 3],
+                    [2, 4, 1]],
 
-                  [[6, 5, 8],
-                   [4, 7, 3]],
+                   [[6, 5, 8],
+                    [4, 7, 3]],
 
-                  [[6, 5, 3],
-                   [3, 6, 3]],
+                  [[[6, 5, 3],
+                    [3, 6, 3]],
 
-                  [[1, 2, 5],
-                   [3, 4, 9]]], dtype=torch.float64)
+                   [[1, 2, 5],
+                    [3, 4, 9]]], dtype=torch.float64)
 
 
 print(t[0, 1, 0, 0])
@@ -192,17 +237,17 @@ output :
 ```
 # select 2nd row to last row, all columns
 t = torch.tensor([[4, 5, 6, 7],
-                   [8, 9, 10, 11]])
+                  [8, 9, 10, 11]])
 
 
 # select 2nd row to last row, all column except last column
-t = torch.tensor([[[4, 5, 6],
-                   [8, 9, 10]])
+t = torch.tensor([[4, 5, 6],
+                  [8, 9, 10]])
 
 
 # select 1st and 3rd row, 2nd and 4th column
 t = torch.tensor([[1, 3],
-                   [9, 11]])
+                  [9, 11]])
 ```
 
 ### 1.2.3 flip() --> flipping rows and columns
@@ -277,17 +322,17 @@ s = t[0::2, 1::2].clone()
 
 ### 1.2.5 another method of slicing/indexing of 3-d tensor 
 ```python
-t = torch.tensor([[[1, 2, 3],
-                   [2, 4, 1]],
+t = torch.tensor([[[[1, 2, 3],
+                    [2, 4, 1]],
 
-                  [[6, 5, 8],
-                   [4, 7, 3]],
+                   [[6, 5, 8],
+                    [4, 7, 3]]],
 
-                  [[6, 5, 3],
-                   [3, 6, 3]],
+                  [[[6, 5, 3],
+                    [3, 6, 3]],
 
-                  [[1, 2, 5],
-                   [3, 4, 9]]], dtype=torch.float64)
+                   [[1, 2, 5],
+                    [3, 4, 9]]]], dtype=torch.float64)
 
 # How to extract all 2's from tensor ?
 # lets first know all the position of 2's using basic method  
@@ -306,4 +351,32 @@ print([a1, a2, a3, a4])
 output :
 ```
 tensor([2., 2., 2.], dtype=torch.float64)
+```
+```text
+a1, a2, a3, a4 --> means 4 dimensional tensor
+
+a1 = [0, 0, 1]
+a2 = [0, 0, 1]
+a3 = [0, 1, 0]
+a4 = [1, 0, 1]
+
+a1 = 0 dimension
+a2 = 1 dimension
+a3 = 2 dimension
+a4 = 4 dimension
+
+a1[0] = first tensor
+a2[0] = first matrix
+a3[0] = first row
+a4[1] = 2nd column
+
+its same as t[0,0,0,1]
+
+
+a1[0] = first tensor
+a2[0] = first matrix
+a3[1] = 2nd row
+a4[0] = first column
+
+its same as t[0,0,1,0]
 ```
