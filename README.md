@@ -6,18 +6,14 @@ Last branch --> └──
 ```
 # Topics
 ## 1. appdev2 : 6-sep-2026
-```markdown
-│
+```text
 ├──week-09 (done)
-│
 └──week-10 (pending)
 ```
 
 ## 2. React:
 ```text
-│
 ├──
-│
 └──
 ```
 
