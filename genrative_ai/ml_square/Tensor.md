@@ -400,3 +400,87 @@ a4[1] = 0 -> first column
 
 its same as t[0,0,1,0]
 ```
+
+## 1.3 Masking
+### Question: How does masking work in PyTorch?
+
+- A boolean tensor is called a `mask`.
+- Only elements corresponding to `True` in the mask are selected.
+- After masking, the result is always a 1D tensor.
+- We can change the elements of the tensor based on the mask.
+- Masking returns a copy, but in-place modification can be done.
+
+```python
+b = torch.tensor([[True, False],
+                  [True, False]])
+b.dtype
+```
+Output :
+```
+torch.bool
+```
+
+### 1.3.1 clipping 
+- whatever is bigger than 1, make them 1
+- and whatever is smaller than -1, make them -1
+```python
+torch.manual_seed(22)     # to get same output every time in randn function we use manual_seed()
+
+t = torch.randn(2, 4)
+print(t)
+
+
+# mask
+mask = t > 1
+print(mask)
+print(t[mask])
+
+
+# clipping to 1 
+t[mask] = 1                # Wherever mask is True, replace the corresponding value in t with 1.
+print(t)
+```
+Output:
+```
+tensor([[ 1.0302, -0.5073, -0.1017,  1.3587],
+        [-3.0745, -0.7659,  0.7240,  0.2416]])
+
+
+----------mask-----------
+tensor([[ True, False, False,  True],
+        [False, False, False, False]])
+
+tensor([1.0302, 1.3587])    # only prints true value for condition t > 1
+
+
+------------clipping to 1 ----------------
+tensor([[ 1.0000, -0.5073, -0.1017,  1.0000],
+        [-3.0745, -0.7659,  0.7240,  0.2416]])      # replace true value for condition t > 1 to 1
+```
+
+> clipping more than 2 condition as same time .
+
+```python
+torch.manual_seed(22) 
+t = torch.randn(2, 4)
+print(t)
+
+
+# clipping both condition  
+mask_n = (t < -1)
+mask_p = (t > 1)
+
+t[mask_p] = 1
+t[mask_n] = -1
+
+print(t)
+```
+output :
+```
+--------------clipping both condition------------------
+tensor([[ 1.0302, -0.5073, -0.1017,  1.3587],
+        [-3.0745, -0.7659,  0.7240,  0.2416]])
+
+tensor([[ 1.0000, -0.5073, -0.1017,  1.0000],
+        [-1.0000, -0.7659,  0.7240,  0.2416]])
+```
