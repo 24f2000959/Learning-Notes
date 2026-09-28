@@ -25,7 +25,7 @@ Last branch --> └──
 ```text
 │
 ├── ml_square:
-         ├── Tensore doubt:(slicing using list)
+         ├── Tensor
          └──
 └── course:
 ```
