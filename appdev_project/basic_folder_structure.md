@@ -81,10 +81,51 @@ def home():
 app.py
  ```python
 from flask import Flask
+
 app = Flask(__name__)
-app.app_context().push()
+app.app_context().push()    # this line tells flask that app is the current working application
 
 from controller import *
 if __name__=="__main__" :
     app.run(debug=True)
+```
+
+- `app.app_context().push()`
+      - suppose we had 2 app objects
+```python
+from flask import Flask, current_app
+
+app1 = Flask("application-1") 
+app2 = Flask("application-2")
+app1.app_context().push() # now app1 is the curent working app
+
+print(current_app.name)
+
+
+# output : application-1
+```
+------without app1.app_context().push()-----
+```python
+from flask import Flask, current_app
+
+app1 = Flask("application-1") 
+app2 = Flask("application-2")
+
+print(current_app.name)
+
+
+# output : error : without context error 
+```
+------app1.app_context().push() with __name__-----
+hello_application.py
+```python
+from flask import Flask, current_app
+
+app1 = Flask(__name__) 
+app1.app_context().push()
+
+print(current_app.name)
+
+
+# output : hello_application
 ```
