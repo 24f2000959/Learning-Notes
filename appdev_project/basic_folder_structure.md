@@ -85,7 +85,7 @@ from flask import Flask
 app = Flask(__name__)
 app.app_context().push()    # this line tells flask that app is the current working application
 
-from controller import *
+from app.controller import *
 if __name__=="__main__" :
     app.run(debug=True)
 ```
@@ -129,4 +129,61 @@ print(current_app.name)
 
 
 # output : hello_application
+```
+- what else can be attribute of current_app
+```python
+from flask import Flask, current_app
+
+app1 = Flask(__name__) 
+app1.app_context().push()
+
+
+print(current_app.name)
+print(current_app.config)
+print(current_app.url_map)
+print(current_app.static_folder)
+print(current_app.template_folder)
+
+
+
+# output :
+"""
+hello1
+
+<Config {'DEBUG': False, 'TESTING': False, 'PROPAGATE_EXCEPTIONS': None, 'SECRET_KEY': None, 'PERMANENT_SESSION_LIFETIME': datetime.timedelta(days=31), 'USE_X_SENDFILE': False, 'SERVER_NAME': None, 'APPLICATION_ROOT': '/', 'SESSION_COOKIE_NAME': 'session', 'SESSION_COOKIE_DOMAIN': None, 'SESSION_COOKIE_PATH': None, 'SESSION_COOKIE_HTTPONLY': True, 'SESSION_COOKIE_SECURE': False, 'SESSION_COOKIE_SAMESITE': None, 'SESSION_REFRESH_EACH_REQUEST': True, 'MAX_CONTENT_LENGTH': None, 'SEND_FILE_MAX_AGE_DEFAULT': None, 'TRAP_BAD_REQUEST_ERRORS': None, 'TRAP_HTTP_EXCEPTIONS': False, 'EXPLAIN_TEMPLATE_LOADING': False, 'PREFERRED_URL_SCHEME': 'http', 'TEMPLATES_AUTO_RELOAD': None, 'MAX_COOKIE_SIZE': 4093}>
+
+Map([<Rule '/static/<filename>' (HEAD, GET, OPTIONS) -> static>])
+
+C:\Users\hp\Desktop\mad-2-project\static
+
+templates
+"""
+```
+# summary
+```
+flask
+│
+├── Flask
+│      └── app = Flask(__name__)
+│
+├── render_template()
+│      └── HTML pages
+│
+├── request
+│      └── Get data sent by browser
+│
+├── redirect()
+│      └── Send user to another URL
+│
+├── url_for()
+│      └── Generate URL for a route
+│
+├── session
+│      └── Store user-specific session data
+│
+├── flash()
+│      └── Temporary messages
+│
+├── current_app
+│      └── Access currently active Flask application
 ```
