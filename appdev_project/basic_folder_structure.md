@@ -116,7 +116,8 @@ print(current_app.name)
 
 # output : error : without context error 
 ```
-------app1.app_context().push() with __name__-----
+------app1.app_context().push() with `__name__`-----
+
 hello_application.py
 ```python
 from flask import Flask, current_app
