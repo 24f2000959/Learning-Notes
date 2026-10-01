@@ -5,6 +5,7 @@ Middle branch --> ├──
 Last branch --> └──
 ```
 
+# Flask and controller conncetion
 # 1 Folder structure Introduction 
 ```md
 folder_name
@@ -188,3 +189,67 @@ flask
 │      └── Access currently active Flask application
 ```
 Flask is a file/folder/package that contains classes, object, functions. 
+
+
+# 2 Database 
+# 2.1 Folder structure Introduction 
+```md
+folder_name
+   │
+   ├──app.py
+   ├──app
+       │
+       ├──controller.py
+       ├──model.py
+       ├──database.py
+```
+## 2.2
+model.py
+```python
+from flask_sqlalchemy import SQLAlchemy
+db = SQLAlcemy()
+```
+database.py
+```python
+from .model import db
+
+class User(db.Model):
+   __tablename__ = 'User'
+   id = db.Column(db.Integer(), primary_key=True)
+   name = db.Column(db.String(), unique=True, nullable=False)
+   user_rl_table = db.relationship("User_Role", cascade="all, delete", backref="user")    #relationship use to link parent to child
+
+class User_Role(db.Model):
+   __tablename__ = 'User_Role'
+   id = db.Column(db.Integer(), primary_key=True)
+   role = db.Column(db.String(), nullable=False)
+   user_id = db.Column(db.Integer(), db.ForeignKey('User.id'), nullable = False)      #ForeignKey use to link child to parent
+
+
+# User -> Parent table
+# User_Role -> Child table
+
+```
+
+app.py
+ ```python
+from flask import Flask
+from app.model import db
+
+app = None   
+
+def setup_app()
+   app = Flask(__name__)
+   app.config["SQLALCHEMY-DATABASE-URI"] = "sqlite:///<name_of_databasefile>.sqlite3"
+   db.init_app(app) # linking between db and flask
+   app.app_context().push()
+   print("application is created")  
+
+setup_app() 
+
+from app.controller import *
+if __name__=="__main__" :
+    app.run(debug=True)
+```
+- `app = None`:
+      - why we do this ? in `if __name__=="__main__" :` we are calling `app.run()` . so we need to first intensiate app variable globally to access it globally. 
