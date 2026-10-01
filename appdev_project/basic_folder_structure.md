@@ -5,8 +5,8 @@ Middle branch --> ├──
 Last branch --> └──
 ```
 
-# Folder structure Introduction 
-## flask application setup 
+# 1 Folder structure Introduction 
+## 1.2 flask application setup 
 ```md
 folder_name
    │
@@ -21,7 +21,7 @@ from flask import Flask
 app = Flask(__name__)
 
 
-if __name__=="__main__" : # this line tells flask that this file is my current application 
+if __name__=="__main__" : 
     app.run(debug=True)
 ```
 explanation  :
@@ -55,10 +55,36 @@ print("$$$$" + a)
 python app.py
 
 # output
-$$$$__main__
+$$$$__main__  
 ```
 - `app = Flask(__name__)`
     - It effectively becomes: `app = Flask("__main__")`
     - we donot need `app = Flask("__name__")` to store flask applicaton object in app variable we needed `app = Flask("__main__")` to create flask application
 - `if __name__ == "__main__":`
     - it checks if `"__main__" == "__main__"` if it is true then this will execute app.run() .
+- `debug=True`
+   - Flask detects the code change and automatically restarts/reloads the development serve
+   - Detailed error page
+   - It is like dark mode/ light mode setting of our phone. 
+
+
+
+ ## 1.3 flask application and controler setup
+ controller.py
+ ```python
+from flask import current_app as app
+
+@app.route("/home")
+def home():
+   return "this is home page"
+```
+app.py
+ ```python
+from flask import Flask
+app = Flask(__name__)
+app.app_context().push()
+
+from controller import *
+if __name__=="__main__" :
+    app.run(debug=True)
+```
