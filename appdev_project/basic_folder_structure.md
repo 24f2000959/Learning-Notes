@@ -6,7 +6,6 @@ Last branch --> └──
 ```
 
 # 1 Folder structure Introduction 
-## 1.2 flask application setup 
 ```md
 folder_name
    │
@@ -15,6 +14,7 @@ folder_name
        │
        ├──controler.py
 ```
+## 1.2 flask application setup 
 app.py
 ```python
 from flask import Flask
