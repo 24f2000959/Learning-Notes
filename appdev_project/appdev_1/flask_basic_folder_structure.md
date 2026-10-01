@@ -187,3 +187,4 @@ flask
 ├── current_app
 │      └── Access currently active Flask application
 ```
+Flask is a file/folder/package that contains classes, object, functions. 
