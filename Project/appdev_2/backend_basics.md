@@ -22,3 +22,19 @@ tma_application
 ```python
 
 ```
+#### config.py
+```python
+class Config:
+    DEBUG = False
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+
+class LocalDevelopmentConfig(Config):
+    DEBUG = True
+    SQLALCHEMY_DATABASE_URI = "sqlite:///./ecardDb.sqlite3"
+    JWT_SECRET_KEY = "this-is-a-secret-key"
+```
+#### database.py
+```python
+from flask_sqlalchmey import SQLAlchmey
+```
