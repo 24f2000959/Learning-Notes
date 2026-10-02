@@ -29,5 +29,12 @@ Last branch --> └──
 ## 4. Python:
 ```text
 ├── what to do -> make an datatype like matrix or vector addition.
+├── link -> https://www.youtube.com/watch?v=Mf2RdpEiXjU&t=1305s
+└── 1:23:00
+```
+
+## 5. ML:
+```text
+├──
 └──
 ```
