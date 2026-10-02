@@ -42,3 +42,13 @@ Last branch --> └──
          └──
 └── course:
 ```
+
+## 6. Project:
+```text
+│
+├── appdev1:
+         └──backend_basics
+└── appdev2:
+         └──backend_basics ()
+                └── till (53:00) https://www.youtube.com/watch?v=HKNPNJQOSlc&list=PLZVf4uJM87NpFy8ih8uZbTMEl6AmVedP5&index=4
+```
