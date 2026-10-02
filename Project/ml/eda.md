@@ -33,3 +33,33 @@ df = sns.load_dataset('titanic')
 cat_cols = df.select_dtypes(include='object').columns
 num_cols = df.select_dtypes(include='number').columns
 ```
+- `df.describe().T`
+- `df.duplicated().sum()`
+- `df.isnull().sum()`
+- `df['columnsname'].unique()`
+- `df['columnsname'].nunique()`
+- `df['columnsname'].value_counts()`
+- heatmap
+```python
+sns.heatmap(df[num_cols].corr(),annot=True)
+
+# annot=Ture --> andar no. likhe ayenge 
+```
+- bar chart
+```python
+plt.bar(df["age"], height=20)
+```
+- histogram
+```python
+plt.hist(df['age'])
+```
+- pie chart
+```python
+plt.pie(df['age'])
+```
+
+#### Bivariate EDA -> exploring 2 columns at a time.
+- Box plot (to check outliers)
+```python
+sns.boxplot(x='embark_town', y='fare', data=df)
+```
