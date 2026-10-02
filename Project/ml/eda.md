@@ -63,3 +63,15 @@ plt.pie(df['age'])
 ```python
 sns.boxplot(x='embark_town', y='fare', data=df)
 ```
+
+#### outlier
+```python
+IQR = df['fare'].quantile(0.75) - df['fare'].quantile(0.25)
+
+lower_limit = df['fare'].quantile(0.25) - (IQR * 1.5)
+upper_limit = df['fare'].quantile(0.75) + (IQR * 1.5)
+
+outliers = df[(df['fare'] < lower_limit) | (df['fare'] > upper_limit)]
+```
+
+- `df.groupby('sex')['survived'].mean()`
