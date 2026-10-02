@@ -253,3 +253,28 @@ if __name__=="__main__" :
 ```
 - `app = None`:
       - why we do this ? in `if __name__=="__main__" :` we are calling `app.run()` . so we need to first intensiate app variable globally to access it globally. 
+
+terminal commands :
+```
+from app import *
+# output : application is created
+#and this command will create instance folder
+"""
+folder_name
+   │
+   ├── instance
+   ├──app.py
+   ├──app
+"""
+
+db.create_all()
+# this command will create database file in instance folder  
+"""
+folder_name
+   │
+   ├── instance
+            ├──<name_of_databasefile>.sqlite3
+   ├──app.py
+   ├──app
+"""
+```
