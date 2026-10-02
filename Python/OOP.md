@@ -92,9 +92,11 @@ print(n)
 ## 3.2 `__add__`
 - when does `__add__` function automatically execute ?
     - when we try to add and print two obj like `print(obj1 + obj2)`.
+
+without using `__add__`
 ```python
 # hello1.py
-# without using __add__
+
 class Car:
     def __init__(self, name, num):
         self.name = name
@@ -112,3 +114,37 @@ print(car1, car2)
 --------output------
 unsupported operand type error
 ```
+
+using `__add__`
+```python
+# hello1.py
+
+class Car:
+    def __init__(self, name, num):
+        self.name = name
+        self.num = num
+
+    def __add__(self,other):      # self-> ye wala class ka , other-> dusri wala class ka 
+        return f"both car name = {self.name+other.name}, total cars = {self.num+other.num}"
+```
+```
+--------terminal command------
+from hello1 import *
+car1 = Car('bmw', 3)
+car2 = Car('xuv', 2)
+
+print(car1, car2)
+
+
+--------output------
+both car name = bmwxuv, total cars = 5   
+```
+## 3.3 `__sub__`
+- when does `__sub__` function automatically execute ?
+    - when we try to subtract and print two obj like `print(obj1 - obj2)`.
+    - do similarly like we do in `__add__`
+
+## 3.4 `__mul__`
+- when does `__mul__` function automatically execute ?
+    - when we try to multiply and print two obj like `print(obj1 * obj2)`.
+    - do similarly like we do in `__add__` 
