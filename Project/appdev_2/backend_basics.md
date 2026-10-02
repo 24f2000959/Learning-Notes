@@ -59,4 +59,10 @@ LocalDevelopmentConfig
 #### database.py
 ```python
 from flask_sqlalchmey import SQLAlchmey
+db = SQLAlchmey()
+```
+#### model.py
+```python
+from .database import db
+db = SQLAlchmey()
 ```
