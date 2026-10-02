@@ -40,6 +40,7 @@ the color of the car is blue and type of the car is sports.
 
 - `__init__` -> it is also a special method .
 - special method are buitin we cannot make it ourself .
+- special mehtod is thoes method which are called automatical on specific condition. Like when a object is created constructor is called automatically.
 
 ## 1.3 some points that should be remembered during making of class
 - class name should be in pascal case. And data, method name should be in snake case.
