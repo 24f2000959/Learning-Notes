@@ -37,6 +37,7 @@ the color of the car is blue and type of the car is sports.
 <div>
   <img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/494af2fd-e1d5-4db6-ab21-f0ea3bd6d714" />
 </div>
+
 - `__init__` -> it is also a special method .
 - special method are buitin we cannot make it ourself .
 
