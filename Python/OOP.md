@@ -70,4 +70,45 @@ obj1 = Car()
     - because of Object literal which is only available for builtin classes.
  
 
- # Practical implemetation 
+# 3 Some special functions
+>  link for magic/special methods -> https://www.tutorialsteacher.com/python/magic-methods-in-python
+## 3.1 `__str__`
+- when does `__str__` function automatically execute ?
+    - when we try to print any obj like `print(obj)`.
+```python
+class Fraction:
+    def __init__(self):
+        self.num=0
+        self.den=0
+
+    def __str__(self):
+        return "this is like toString method in java"
+```
+```
+n = Fraction()
+print(n)
+# output --------> this is like toString method in java
+```
+## 3.2 `__add__`
+- when does `__add__` function automatically execute ?
+    - when we try to add and print two obj like `print(obj1 + obj2)`.
+```python
+# hello1.py
+# without using __add__
+class Car:
+    def __init__(self, name, num):
+        self.name = name
+        self.num = num
+```
+```
+--------terminal command------
+from hello1 import *
+car1 = Car('bmw', 3)
+car2 = Car('xuv', 2)
+
+print(car1, car2)
+
+
+--------output------
+unsupported operand type error
+```
