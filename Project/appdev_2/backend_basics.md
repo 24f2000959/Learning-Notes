@@ -86,9 +86,8 @@ app = create_app()
 
 if __name__ == "__main__":
     db.create_all()
-    db.session.add(User(username="batman", password="Bruce Wayne"))
-    db.session.add(User(username="panther", password="Andr Wakanda"))
-    db.session.add(User(username="little_sapphire", password="Jester Lavore"))
+    db.session.add(User(username="batman", email="batman@admin.com", password="123456", role="admin"))
+    db.session.add(User(username="panther", email="panthern@user.com" password="123456", role="user"))
     db.session.commit()
 
 app.run()
