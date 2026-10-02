@@ -22,7 +22,8 @@ Last branch --> └──
 │
 ├── ml_square:
          ├── Tensor
-         └──
+         ├── till 3rd video
+         └── sheet -> https://docs.google.com/spreadsheets/d/1KkoSvC4YIAwTPogPe4kvk04vwr-qIqp2qEw0QwUgyNw/edit?gid=0#gid=0
 └── course:
 ```
 
@@ -35,6 +36,9 @@ Last branch --> └──
 
 ## 5. ML:
 ```text
-├──
-└──
+│
+├── campus-x:
+         ├── till EDA univariate analysis ()-> https://www.youtube.com/watch?v=4HyTlbHUKSw&list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH&index=21
+         └──
+└── course:
 ```
