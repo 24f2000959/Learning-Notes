@@ -19,3 +19,17 @@ warnings.filterwarnings('ignore')
 6. Duplicates
 7. data-types
 ```
+
+#### 1. load dataset
+```python
+df = sns.load_dataset('titanic')
+```
+
+- `df.head()`
+- `df.shape`
+- `df.info`
+- sepearting categorical and numerical columns
+```python
+cat_cols = df.select_dtypes(include='object').columns
+num_cols = df.select_dtypes(include='number').columns
+```
