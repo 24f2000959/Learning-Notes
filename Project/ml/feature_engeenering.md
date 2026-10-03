@@ -110,3 +110,21 @@ plt.show()
 ```
 <img width="344" height="220" alt="image" src="https://github.com/user-attachments/assets/ded0fecf-14d7-4112-b503-76e990283b0d" />
 
+## common feature engineering mistakes
+
+#### Mistake 1: Target Leakage
+Never create features using **SalePrice** as an input.
+
+#### Mistake 2: Encoding IDs
+Columns like PID or Order should not be treated as predictive variables.
+
+#### Mistake 3: Blindly Creating Hundreds of Features
+More features do not always improve performance.
+
+#### Mistake 4: Ignoring Domain Knowledge
+Meaningful features come from understanding the business problem.
+
+#### Mistake 5: Not Documenting Features
+Every engineered feature should have a clear explanation.
+
+
