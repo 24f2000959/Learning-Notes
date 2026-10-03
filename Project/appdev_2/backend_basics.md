@@ -125,3 +125,19 @@ if __name__ == "__main__":
 
 app.run()
 ```
+
+# What is JWT?
+- JWT = JSON Web Token.
+- A JWT is basically a digital token that a server gives to a user after successful login.
+    ```
+    Login
+      ↓
+    Server gives you JWT
+      ↓
+    You send JWT with future requests
+      ↓
+    Server verifies JWT
+      ↓
+    Server knows which identity the token represents
+    ```
+- A JWT usually looks like a long string: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyYWh1bCJ9.abc123xyz
