@@ -29,7 +29,7 @@ cat_col = df.select_dtypes(include=np.object).columns
 df[num_col].hist(bin=30, figsize=(10,8))
 ```
 
-### practical on to make new feature
+## practical on to make new feature or feature engineering 
 ### 1 house age
 ```python
 df['House Age'] = df['Yr Sold'] - df['Year Built']
@@ -51,7 +51,7 @@ df[['Year Remod/Add', 'Years Since Remodel']].head()
 ```
 
 ### 3 total bathrooms  
-> this we get from knowledge experties . we can get this from ai.
+> this we get from domain experties . we can get domain experties from ai.
 ```python
 df['Total Bathrooms'] = (df['Full Bath'] + 0.5 * df['Half Bath'] + df['Bsmt Full Bath'] + 0.5 * df['Bsmt Half Bath'])
 df[['Total Bathrooms']].head()
@@ -76,6 +76,8 @@ Missing values sometimes carry information. A missing Lot Frontage may correspon
 df['House Age Group'] = pd.cut(df['House Age'], bins=[-1, 10, 30, 60, 200], labels=['New', 'Recent', 'Old', 'Very Old'])
 df['House Age Group'].value_counts(
 ```
+<img width="177" height="176" alt="image" src="https://github.com/user-attachments/assets/37737fbe-cbff-49b9-bbc6-555342f0356a" />
+
 Binning simplifies continuous variables into interpretable groups.
 
 ### 2 Binning House Age
