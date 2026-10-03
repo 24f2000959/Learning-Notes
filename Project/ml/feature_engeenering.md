@@ -80,12 +80,33 @@ df['House Age Group'].value_counts(
 
 Binning simplifies continuous variables into interpretable groups.
 
-### 2 Binning House Age
+### 7 binary feature
 ```python
-
+df['Has Garage'] = (df['Garage Cars'] > 0).astype(int)
+df['Has Fireplace'] = (df['Fireplaces'] > 0).astype(int)
+df[['Has Garage', 'Has Fireplace']].head()
 ```
+<img width="219" height="146" alt="image" src="https://github.com/user-attachments/assets/4b9a7b05-eb3e-4c6d-811d-bc11b6411736" />
+Binary features are easy for models to interpret
 
-### 2 Binning House Age
+### 8 Log Transformation
+before log tranformation
 ```python
-
+plt.hist(df['SalePrice'], bins=40)
+plt.title('Original SalePrice')
+plt.show()
 ```
+<img width="341" height="216" alt="image" src="https://github.com/user-attachments/assets/ff63333c-bdbb-4457-b86e-9231cdab3353" />
+
+```python
+df['LogSalePrice'] = np.log1p(df['SalePrice'])
+```
+The log transformation reduces right skewness and often improves regression performance.
+after log tarnformation
+```python
+plt.hist(df['LogSalePrice'], bins=40)
+plt.title('Log Transformed SalePrice')
+plt.show()
+```
+<img width="344" height="220" alt="image" src="https://github.com/user-attachments/assets/ded0fecf-14d7-4112-b503-76e990283b0d" />
+
