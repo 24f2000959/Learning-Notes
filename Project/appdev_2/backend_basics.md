@@ -88,6 +88,12 @@ def user_lookup_callback(jwt_header, jwt_data):
         - verifying JWTs
         - reading JWT data
         - connecting JWTs to users
+- `@jwt.user_identity_loader` ->  as telling Flask-JWT-Extended: "Hey, I'm defining a function that tells you how to convert my User object into an identity that can be stored in the JWT."
+    ```python
+    @jwt.user_identity_loader
+    def load_user(user):
+        return user.username
+    ```
 
 #### app.py
 ```python
