@@ -78,6 +78,13 @@ def user_lookup_callback(jwt_header, jwt_data):
     identity = jwt_data["sub"]
     return User.query.filter_by(username=identity).one_or_none()
 ```
+- `from flask_jwt_extended import JWTManager` -> `JWTManager`
+    - It gives us tools for things like:
+        - creating JWTs
+        - verifying JWTs
+        - reading JWT data
+        - connecting JWTs to users
+
 #### app.py
 ```python
 from flask import Flask
