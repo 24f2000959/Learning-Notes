@@ -95,6 +95,15 @@ def user_lookup_callback(jwt_header, jwt_data):
         return user.username
     ```
 
+#### routes.py
+```python
+from flask import current_app as app, jsonify, request, abort
+from .models import User
+from flask_jwt_extended import create_access_token, current_user, jwt_required
+
+
+```
+
 #### app.py
 ```python
 from flask import Flask
