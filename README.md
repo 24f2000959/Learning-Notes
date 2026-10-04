@@ -55,3 +55,9 @@ Last branch --> └──
      └── till (30:00) 25june
      └── done 27 june
 ```
+## 6. appdev-2 bootcamp:
+```text
+│
+├── till(1st video playlist) https://www.youtube.com/watch?v=nKZZQlyMT9A&list=PLodrkpdRPgqHbgDjOGTc4U3rimkqAckFE&index=2
+
+```
