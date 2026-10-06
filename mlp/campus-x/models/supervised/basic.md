@@ -7,19 +7,33 @@ Vertical line --> │
 Middle branch --> ├──
 Last branch --> └──
 wide brach --> ──────────────
-```
-# supervised learning hirearchy
-```
-                                                Supervised_learning : 
-                                                          │ 
-   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   │                                                                                                            │ 
-Regression                                                                                                    Classification         
-   ├──Linear regression 
-           │
-           ├──simple linear regression
-           ├──multiple linear regression
-           └──Polynomial linear regression
+┌──        ──┐
+│            │
+└──        ──┘
 ```
 ## 1 Linear regression 
-### 1.2 simple linear regression
+### 1.1 simple linear regression
+> 1 input and 1 output column.
+eg.
+```
+| CGPA  | Package |
+|-------|---------|
+| 6.66  | 3.01    |
+| 7.4   | 4.5     |
+| 9.0   | 8       |
+└──────┘└─────────┘
+input    output
+```
+
+### 1.2 Multiple linear regression
+> n-no. of input and 1 output column.
+eg.
+```
+| CGPA | Gender | 12 Months | Start | Package |
+|------|--------|-----------|-------|---------|
+| 6.66 |   M    |   12      |  july | 3.01    |
+| 7.4  |   M    |   6       |  jan  | 4.5     |
+| 9.0  |   M    |   36      |  sep  | 8       |
+└───────────────────────────────────┘└─────────┘
+            input                       output
+```
