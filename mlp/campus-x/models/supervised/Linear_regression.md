@@ -10,6 +10,8 @@ wide brach --> ──────────────
 ┌──        ──┐
 │            │
 └──        ──┘
+↑
+↓
 ```
 ## 1 Linear regression 
 ### 1.1 simple linear regression
@@ -29,7 +31,7 @@ graphical representation :
 
 <img width="439" height="307" alt="image" src="https://github.com/user-attachments/assets/0b2fe2cd-c0ab-4476-80fd-4dfb72c8b630" />
 
-### 1.1.2 How Simple linear regression learns ?
+### 1.1.1 How Simple linear regression learns ?
 <img width="549" height="332" alt="image" src="https://github.com/user-attachments/assets/ab21bf50-e4e9-4c27-adb9-9ec5936d1f50" />
 
 red line is the learning curve of the model. bcz it is the best fit line. 
@@ -87,9 +89,20 @@ plt.ylabel('Package(in lpa)')
 ```
 <img width="370" height="244" alt="image" src="https://github.com/user-attachments/assets/895a70f6-5e9a-47ef-a47e-124f3ec2bd36" />
 
+### 1.1.2 Mathamatical intution.
+```
+y = mx + b
+package = m*cgpa + b
 
 
+m : weight
+if m↑ -> then cgpa column has highest weighttage among all the vaiables
+if m↓ -> then cgpa column has lowest weighttage among all the vaiables
 
+b : offset
+if there is no b then equation be y = mx.
+if X become 0 then there is no learning so we add some offset so we get some learning.
+```
 ### 1.2 Multiple linear regression
 > n-no. of input and 1 output column.
 
