@@ -127,13 +127,34 @@ All 3 error, m and b at same 3d graph
 <img width="522" height="298" alt="image" src="https://github.com/user-attachments/assets/505629e6-25b7-4229-853f-fe302b0a2593" />
 
 error = j()
+after partial derivation of error function we get direct formula of m and b .
 
+### 1.1.4 lets write simple linear regression from scratch
+```python
+class MeraLR:
 
+    def __init__(self):
+        self.m = None
+        self.b = None
 
+    def fit(self, X_train, y_train):
+        num = 0
+        den = 0
+    
+        for i in range(X_train.shape[0]):
+              num = num + ((X_train[i] - X_train.mean()) * (y_train[i] - y_train.mean()))
+              den = den + ((X_train[i] - X_train.mean()) * (X_train[i] - X_train.mean()))
 
+        self.m = num / den
+        self.b = y_train.mean() - (self.m * X_train.mean())
+        print(self.m)
+        print(self.b)
 
-
-
+  def predict(self, X_test):
+      y = self.m * X_test + self.b
+      return y
+```
+ 
 ### 1.2 Multiple linear regression
 > n-no. of input and 1 output column.
 
