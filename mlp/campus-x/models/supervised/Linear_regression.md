@@ -103,6 +103,10 @@ b : offset
 if there is no b then equation be y = mx.
 if X become 0 then there is no learning so we add some offset so we get some learning.
 ```
+
+### 1.1.3 How to get m and b value using mathematical intution.
+
+
 ### 1.2 Multiple linear regression
 > n-no. of input and 1 output column.
 
