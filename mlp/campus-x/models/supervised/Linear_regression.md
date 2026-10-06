@@ -108,7 +108,13 @@ if X become 0 then there is no learning so we add some offset so we get some lea
 
 <img width="579" height="267" alt="image" src="https://github.com/user-attachments/assets/9d018af6-4fd6-4850-9245-a6d2684cc088" />
 
-
+> gradient decent is very useful when we had n-dimensional data if dimensions is less then ols is better.
+```
+Linear Regression -> oLS  .
+SGDRegressor -> Gradient descent .
+SGDRegressor and LinearRegression dono hi linear regression ha
+but LinearRegression ko implement krne ke 2 alag alag tarike ha OLS and Gradient descent sklearn library me 
+```
 
 ### 1.2 Multiple linear regression
 > n-no. of input and 1 output column.
