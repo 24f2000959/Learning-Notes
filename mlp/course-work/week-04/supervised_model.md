@@ -6,12 +6,16 @@
 Vertical line --> │
 Middle branch --> ├──
 Last branch --> └──
+wide brach --> ──────────────
 ```
-# supervised hirearchy
+# supervised learning hirearchy
 ```
-Supervised_learning :
-    │
-    ├──Linear regression 
+                                                Supervised_learning : 
+                                                          │ 
+   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   │                                                                                                            │ 
+Regression                                                                                                    Classification         
+   ├──Linear regression 
            │
            ├──simple linear regression
            └──multiple linear regression
