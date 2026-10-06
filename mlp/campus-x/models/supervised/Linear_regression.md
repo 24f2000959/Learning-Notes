@@ -116,6 +116,9 @@ SGDRegressor and LinearRegression dono hi linear regression ha
 but LinearRegression ko implement krne ke 2 alag alag tarike ha OLS and Gradient descent sklearn library me 
 ```
 
+
+
+
 ### 1.2 Multiple linear regression
 > n-no. of input and 1 output column.
 
