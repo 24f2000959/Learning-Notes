@@ -115,7 +115,13 @@ SGDRegressor -> Gradient descent .
 SGDRegressor and LinearRegression dono hi linear regression ha
 but LinearRegression ko implement krne ke 2 alag alag tarike ha OLS and Gradient descent sklearn library me 
 ```
-<img width="1700" height="800" alt="image" src="https://github.com/user-attachments/assets/f4fcce2f-7558-47e3-801b-eb660f231acc" />
+<img width="1500" height="700" alt="image" src="https://github.com/user-attachments/assets/a49c8e34-a528-43ec-968f-f856cd3724a1" />
+
+
+<img width="333" height="408" alt="image" src="https://github.com/user-attachments/assets/7efc3ab0-1b77-4e4a-b94a-4232c9a5b55e" />
+
+<img width="941" height="514" alt="image" src="https://github.com/user-attachments/assets/dd959d58-4104-4d6d-aa4b-eb15a9d3964a" />
+
 
 
 
