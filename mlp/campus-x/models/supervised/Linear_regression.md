@@ -14,6 +14,7 @@ wide brach --> ──────────────
 ## 1 Linear regression 
 ### 1.1 simple linear regression
 > 1 input and 1 output column.
+
 eg.
 ```
 | CGPA  | Package |
@@ -24,9 +25,14 @@ eg.
 └──────┘└─────────┘
 input    output
 ```
+graphical representation : 
+
+<img width="439" height="307" alt="image" src="https://github.com/user-attachments/assets/0b2fe2cd-c0ab-4476-80fd-4dfb72c8b630" />
+
 
 ### 1.2 Multiple linear regression
 > n-no. of input and 1 output column.
+
 eg.
 ```
 | CGPA | Gender | 12 Months | Start | Package |
