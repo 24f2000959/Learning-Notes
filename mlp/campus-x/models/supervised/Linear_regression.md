@@ -29,14 +29,14 @@ input    output
 ```
 graphical representation : 
 
-<img width="439" height="307" alt="image" src="https://github.com/user-attachments/assets/0b2fe2cd-c0ab-4476-80fd-4dfb72c8b630" />
+<img width="339" height="207" alt="image" src="https://github.com/user-attachments/assets/0b2fe2cd-c0ab-4476-80fd-4dfb72c8b630" />
 
 #### How Simple linear regression learns ?
-<img width="549" height="332" alt="image" src="https://github.com/user-attachments/assets/ab21bf50-e4e9-4c27-adb9-9ec5936d1f50" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/ab21bf50-e4e9-4c27-adb9-9ec5936d1f50" />
 
 red line is the learning curve of the model. bcz it is the best fit line. 
 
-<img width="539" height="334" alt="image" src="https://github.com/user-attachments/assets/3e03914d-614b-470d-be1c-5ddbcf6bbbed" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/3e03914d-614b-470d-be1c-5ddbcf6bbbed" />
 
 red line equation : y = mx + b
 x = cgpa
@@ -87,7 +87,7 @@ plt.plot(X_train, lr.predict(X_train), color='red')
 plt.xlabel('CGPA')
 plt.ylabel('Package(in lpa)')
 ```
-<img width="370" height="244" alt="image" src="https://github.com/user-attachments/assets/895a70f6-5e9a-47ef-a47e-124f3ec2bd36" />
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/895a70f6-5e9a-47ef-a47e-124f3ec2bd36" />
 
 ### 1.1.2 Mathamatical intution.
 ```
