@@ -105,6 +105,7 @@ if X become 0 then there is no learning so we add some offset so we get some lea
 ```
 
 ### 1.1.3 How to get m and b value using mathematical intution.
+<img width="490" height="179" alt="image" src="https://github.com/user-attachments/assets/0e754a20-f0a1-46ca-86fb-6a48288d0a2b" />
 
 
 ### 1.2 Multiple linear regression
