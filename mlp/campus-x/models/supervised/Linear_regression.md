@@ -29,7 +29,7 @@ graphical representation :
 
 <img width="439" height="307" alt="image" src="https://github.com/user-attachments/assets/0b2fe2cd-c0ab-4476-80fd-4dfb72c8b630" />
 
-#### How Simple linear regression learns ?
+### 1.1.2 How Simple linear regression learns ?
 <img width="549" height="332" alt="image" src="https://github.com/user-attachments/assets/ab21bf50-e4e9-4c27-adb9-9ec5936d1f50" />
 
 red line is the learning curve of the model. bcz it is the best fit line. 
@@ -37,6 +37,8 @@ red line is the learning curve of the model. bcz it is the best fit line.
 <img width="539" height="334" alt="image" src="https://github.com/user-attachments/assets/3e03914d-614b-470d-be1c-5ddbcf6bbbed" />
 
 red line equation : y = mx + b
+x = cgpa
+y = package
 
 #### How to get m and b value using sklearn ?
 ```python
@@ -51,6 +53,41 @@ lr.fit(X_train,y_train)
 m = lr.coef_
 b = lr.intercept_
 ```
+```
+we can also predict one by one using equation
+y = mx + b . bzc we now know the value of m and b.
+```
+#### How to check all prediction one by one ?
+```python
+y_test.iloc[0].values.reshape(1,1)
+
+# this will print the first value of the column X_test
+"""eg : y_test
+         3.99
+         4.58
+         2.77
+         ...
+X_test.iloc[0].values.reshape(1,1) --> 3.99
+"""
+```
+```python
+lr.predict(X_test.iloc[0].values.reshape(1,1))
+# now compare the actual value and predicted value.
+```
+#### How to check all prediction?
+```python
+lr.predict(X_test)
+```
+#### checking graphical presentation of line formed or learning curve of linear regression model?
+```python
+plt.scatter(df['cgpa'], df['package'])
+plt.plot(X_train, lr.predict(X_train), color='red')
+plt.xlabel('CGPA')
+plt.ylabel('Package(in lpa)')
+```
+<img width="370" height="244" alt="image" src="https://github.com/user-attachments/assets/895a70f6-5e9a-47ef-a47e-124f3ec2bd36" />
+
+
 
 
 ### 1.2 Multiple linear regression
