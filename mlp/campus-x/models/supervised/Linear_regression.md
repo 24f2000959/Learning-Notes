@@ -150,9 +150,9 @@ class MeraLR:
         print(self.m)
         print(self.b)
 
-  def predict(self, X_test):
-      y = self.m * X_test + self.b
-      return y
+    def predict(self, X_test):
+        y = self.m * X_test + self.b
+        return y
 ```
  
 ### 1.2 Multiple linear regression
