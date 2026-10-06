@@ -124,9 +124,12 @@ but LinearRegression ko implement krne ke 2 alag alag tarike ha OLS and Gradient
 
 All 3 error, m and b at same 3d graph
 
-<img width="500" height="288" alt="image" src="https://github.com/user-attachments/assets/d4f65990-1319-4909-a8ec-d6448cda4f42" />
+<img width="522" height="298" alt="image" src="https://github.com/user-attachments/assets/505629e6-25b7-4229-853f-fe302b0a2593" />
 
 error = j()
+
+
+
 
 
 
