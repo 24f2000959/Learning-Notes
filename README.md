@@ -3,6 +3,7 @@
 Vertical line --> │
 Middle branch --> ├──
 Last branch --> └──
+wide brach --> ──────────────
 ```
 # Topics
 ## 1. appdev2 : 6-sep-2026
