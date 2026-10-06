@@ -31,7 +31,7 @@ graphical representation :
 
 <img width="439" height="307" alt="image" src="https://github.com/user-attachments/assets/0b2fe2cd-c0ab-4476-80fd-4dfb72c8b630" />
 
-### 1.1.1 How Simple linear regression learns ?
+#### How Simple linear regression learns ?
 <img width="549" height="332" alt="image" src="https://github.com/user-attachments/assets/ab21bf50-e4e9-4c27-adb9-9ec5936d1f50" />
 
 red line is the learning curve of the model. bcz it is the best fit line. 
@@ -42,7 +42,7 @@ red line equation : y = mx + b
 x = cgpa
 y = package
 
-#### How to get m and b value using sklearn ?
+### 1.1.1 How to get m and b value using sklearn ?
 ```python
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import Linear_Regression
