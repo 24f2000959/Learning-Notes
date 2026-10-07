@@ -156,7 +156,7 @@ class MeraLR:
 ```
  
 ## 1.2 Multiple linear regression
-> n-no. of input and 1 output column.
+> n-input and 1 output column.
 
 eg.
 ```
