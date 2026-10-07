@@ -17,14 +17,24 @@ wide brach --> ──────────────
 Regression                                                                                                Classification                
    │                                                                                                          │
    ├──DummyRegressor(baseline model)                                                                          ├── Naive base(prbabilistic model) 
-   ├──Linear Models
-           │
-           ├──Linear regression
-           ├──SGD regression
-           └──Polynomial regression
+   ├──Linear Models                                                                                                           ├── GaussianNB
+           │                                                                                                                  ├── BernoulliNB         
+           ├──Linear regression                                                                                               ├── MultinomialNB
+           ├──SGD regression                                                                                                  ├── CategoricalNB 
+           └──Polynomial regression                                                                                           └── ComplementNB
+                                                                                                              ├── KNN
+                                                                                                                    ├── KNeighborsClassifier
+                                                                                                                    └── RadiusNeighborsClassifier
+             
+             
+             
+             
 ```
-# About Models
-## Nave base classifier:
+# About Supervised Models
+## Regression
+
+## Classification
+### Nave base classifier:
 
 | Algorithm | Main use | Type of input/data |
 |---|---|---|
@@ -33,6 +43,13 @@ Regression                                                                      
 | **MultinomialNB** | Classification | Counts/frequencies, commonly text |
 | **CategoricalNB** | Classification | Categorical features |
 | **ComplementNB** | Classification | Mainly text classification, especially imbalanced data |
+
+### KNN:
+1. KNeighborsClassifier
+> It chooses a fixed number K of nearest neighbors.
+
+2. RadiusNeighborsClassifier
+> Instead of saying "give me exactly K neighbors", you say:"Give me all neighbors within this radius."
 
 
 
