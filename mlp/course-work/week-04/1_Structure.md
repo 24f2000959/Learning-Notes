@@ -23,14 +23,16 @@ Regression                                                       Classification
            ├──SGD regression                                                       ├── CategoricalNB 
            └──Polynomial regression                                                └── ComplementNB
    ├──Decision Tree                                                   ├── KNN
-           ├──DecisionTreeRegressor                                        ├── KNeighborsClassifier
-                                                                           └── Radius NeighborsClassifier
-                                                                      ├──SVM   
+           └──DecisionTreeRegressor                                        ├── KNeighborsClassifier
+   ├──MLP(multilayer perceptron) model                                     └── Radius NeighborsClassifier
+                 └──MLPRegressor                                      ├──SVM   
                                                                            ├──SVC
                                                                            ├── NuSVC
                                                                            └── LinearSVC
                                                                       ├──Decision Tree
-                                                                            ├──DecisionTreeClassifier
+                                                                            └──DecisionTreeClassifier
+                                                                      ├──MLP(multilayer perceptron) model
+                                                                                       └──MLPClassifier 
              
 ```
 ```
