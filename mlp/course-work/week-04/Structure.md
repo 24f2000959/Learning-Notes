@@ -19,8 +19,9 @@ Regression
    ├──DummyRegressor(baseline model)                                                                                                    Classification         
    ├──Linear Models
            │
-           ├──LinearRegression
-           └──SGDRegressor
+           ├──Linear regression
+           ├──SGD regression
+           └──Polynomial regression
 ```
 
 
