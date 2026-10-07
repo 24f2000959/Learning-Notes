@@ -10,21 +10,21 @@ wide brach --> ──────────────
 ```
 # supervised learning hirearchy
 ```
-                                                Supervised_learning : 
-                                                          │ 
-   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   │                                                                                                            │ 
-Regression                                                                                                Classification                
-   │                                                                                                          │
-   ├──DummyRegressor(baseline model)                                                                          ├── Naive base(prbabilistic model) 
-   ├──Linear Models                                                                                                           ├── GaussianNB
-           │                                                                                                                  ├── BernoulliNB         
-           ├──Linear regression                                                                                               ├── MultinomialNB
-           ├──SGD regression                                                                                                  ├── CategoricalNB 
-           └──Polynomial regression                                                                                           └── ComplementNB
-                                                                                                              ├── KNN
-                                                                                                                    ├── KNeighborsClassifier
-                                                                                                                    └── RadiusNeighborsClassifier
+                              Supervised_learning : 
+                                        │ 
+   ───────────────────────────────────────────────────────────────────
+   │                                                                 │ 
+Regression                                                       Classification                
+   │                                                                  │
+   ├──DummyRegressor(baseline model)                                  ├── Naive base(prbabilistic model) 
+   ├──Linear Models                                                                ├── GaussianNB
+           │                                                                       ├── BernoulliNB         
+           ├──Linear regression                                                    ├── MultinomialNB
+           ├──SGD regression                                                       ├── CategoricalNB 
+           └──Polynomial regression                                                └── ComplementNB
+                                                                      ├── KNN
+                                                                           ├── KNeighborsClassifier
+                                                                           └── RadiusNeighborsClassifier
              
              
              
