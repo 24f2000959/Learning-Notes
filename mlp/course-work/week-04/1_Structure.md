@@ -33,6 +33,21 @@ Regression                                                       Classification
                                                                             ├──DecisionTreeClassifier
              
 ```
+```
+Ensemble Learning
+│
+├── Voting
+│
+├── Bagging
+│   └── Random Forest
+│
+└── Boosting
+    ├── AdaBoost
+    ├── Gradient Boosting
+    ├── XGBoost
+    ├── LightGBM
+    └── CatBoost
+```
 # About Supervised Models
 ## Regression
 
