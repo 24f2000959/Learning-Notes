@@ -13,8 +13,8 @@ wide brach --> ──────────────
 ↑
 ↓
 ```
-## 1 Linear regression 
-### 1.1 simple linear regression
+# 1 Linear regression 
+## 1.1 simple linear regression
 > 1 input and 1 output column.
 
 eg.
@@ -155,7 +155,7 @@ class MeraLR:
         return y
 ```
  
-### 1.2 Multiple linear regression
+## 1.2 Multiple linear regression
 > n-no. of input and 1 output column.
 
 eg.
