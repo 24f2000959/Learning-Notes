@@ -24,10 +24,11 @@ Regression                                                       Classification
            └──Polynomial regression                                                └── ComplementNB
                                                                       ├── KNN
                                                                            ├── KNeighborsClassifier
-                                                                           └── RadiusNeighborsClassifier
-             
-             
-             
+                                                                           └── Radius NeighborsClassifier
+                                                                      ├──SVM   
+                                                                           ├──SVC
+                                                                           ├── NuSVC
+                                                                           └── LinearSVC
              
 ```
 # About Supervised Models
@@ -50,6 +51,14 @@ Regression                                                       Classification
 
 2. RadiusNeighborsClassifier
 > Instead of saying "give me exactly K neighbors", you say:"Give me all neighbors within this radius."
+
+### SVM:
+
+| Algorithm | Task | Boundary |
+|---|---|---|
+| `SVC` | Classification | Linear + non-linear kernels |
+| `NuSVC` | Classification | Linear + non-linear kernels |
+| `LinearSVC` | Classification | **Linear only** |
 
 
 
