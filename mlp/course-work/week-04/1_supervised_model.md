@@ -22,4 +22,5 @@ Regression                                                                      
            └──Polynomial linear regression
 ```
 ## 1 Linear regression 
-### 1.2 simple linear regression
+<img width="681" height="279" alt="image" src="https://github.com/user-attachments/assets/7170f24e-bceb-4d72-90b0-782c93d60fb0" />
+
