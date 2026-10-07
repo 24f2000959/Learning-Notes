@@ -14,13 +14,13 @@ wide brach --> ──────────────
                                                           │ 
    ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
    │                                                                                                            │ 
-Regression                                                                                                    Classification         
-   ├──Linear regression 
+Regression
+   │
+   ├──DummyRegressor(baseline model)                                                                                                    Classification         
+   ├──Linear Models
            │
-           ├──simple linear regression
-           ├──multiple linear regression
-           └──Polynomial linear regression
+           ├──LinearRegression
+           └──SGDRegressor
 ```
-## 1 Linear regression 
-<img width="681" height="279" alt="image" src="https://github.com/user-attachments/assets/7170f24e-bceb-4d72-90b0-782c93d60fb0" />
+
 
