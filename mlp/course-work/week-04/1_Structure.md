@@ -22,13 +22,15 @@ Regression                                                       Classification
            ├──Linear regression                                                    ├── MultinomialNB
            ├──SGD regression                                                       ├── CategoricalNB 
            └──Polynomial regression                                                └── ComplementNB
-                                                                      ├── KNN
-                                                                           ├── KNeighborsClassifier
+   ├──Decision Tree                                                   ├── KNN
+           ├──DecisionTreeRegressor                                        ├── KNeighborsClassifier
                                                                            └── Radius NeighborsClassifier
                                                                       ├──SVM   
                                                                            ├──SVC
                                                                            ├── NuSVC
                                                                            └── LinearSVC
+                                                                      ├──Decision Tree
+                                                                            ├──DecisionTreeClassifier
              
 ```
 # About Supervised Models
