@@ -457,3 +457,32 @@ any phone no. for kaggle account
 - **LightGBM (lightgbm):** Developed by Microsoft; highly optimized for speed and massive datasets.
 - **CatBoost (catboost):** Created by Yandex; natively handles categorical variables extremely well with minimal preprocessing.
 - **Deep Learning Frameworks (PyTorch / TensorFlow):** Used for complex unstructured data like images (CNNs), text (Transformers/LLMs), and audio.
+
+# After model selection 
+1. Evaluate your baseline model
+
+`Accuracy, precision, recall, F1-score, confusion matrix`
+
+2. Check underfitting or overfitting
+
+`Compare training and validation performance`
+
+
+3. Hyperparameter tuning (HPT)
+
+`GridSearchCV or RandomizedSearchCV`
+
+
+4. Experiment with the decision threshold
+
+`Optimize precision, recall, or F1 when appropriate`
+
+
+5. Try feature selection and other models
+
+`SVM, Random Forest, XGBoost, CatBoost, etc.`
+
+
+6. Final evaluation and prediction
+
+`Evaluate on the untouched test set and save predictions`
