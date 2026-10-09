@@ -486,3 +486,507 @@ any phone no. for kaggle account
 6. Final evaluation and prediction
 
 `Evaluate on the untouched test set and save predictions`
+
+
+# all models possible 
+```
+# Machine Learning Algorithms — Complete Roadmap
+
+## 1. Supervised Learning
+
+### 1.1 Linear Models
+├── Linear Regression *(Regression)*
+├── Polynomial Regression *(Regression using polynomial features)*
+├── Logistic Regression *(Classification)*
+├── Ridge Regression *(L2 Regularization)*
+├── Lasso Regression *(L1 Regularization)*
+├── Elastic Net Regression *(L1 + L2 Regularization)*
+├── Bayesian Linear Regression
+├── SGD Regressor
+├── SGD Classifier
+├── Passive-Aggressive Regressor
+└── Passive-Aggressive Classifier
+
+### 1.2 Distance-Based Models
+├── K-Nearest Neighbors (KNN)
+│   ├── KNeighborsClassifier
+│   ├── KNeighborsRegressor
+│   ├── Radius Neighbors Classifier
+│   └── Radius Neighbors Regressor
+└── Nearest Centroid Classifier
+
+### 1.3 Probabilistic Models
+├── Naive Bayes
+│   ├── Gaussian Naive Bayes
+│   ├── Multinomial Naive Bayes
+│   ├── Bernoulli Naive Bayes
+│   ├── Categorical Naive Bayes
+│   └── Complement Naive Bayes
+├── Linear Discriminant Analysis (LDA)
+├── Quadratic Discriminant Analysis (QDA)
+├── Gaussian Process Classifier
+└── Gaussian Process Regressor
+
+### 1.4 Tree-Based Models
+├── Decision Tree
+│   ├── DecisionTreeClassifier
+│   └── DecisionTreeRegressor
+├── Random Forest
+│   ├── RandomForestClassifier
+│   └── RandomForestRegressor
+├── Extra Trees (Extremely Randomized Trees)
+│   ├── ExtraTreesClassifier
+│   └── ExtraTreesRegressor
+├── Isolation Forest *(Primarily Anomaly Detection)*
+└── Oblique Decision Trees
+
+### 1.5 Support Vector Machines (SVM)
+├── Support Vector Classifier (SVC)
+├── Linear SVM
+├── Kernel SVM
+│   ├── Linear Kernel
+│   ├── Polynomial Kernel
+│   ├── RBF Kernel
+│   └── Sigmoid Kernel
+├── Support Vector Regression (SVR)
+└── Nu-SVC / Nu-SVR
+
+### 1.6 Boosting Algorithms
+├── AdaBoost
+│   ├── AdaBoostClassifier
+│   └── AdaBoostRegressor
+├── Gradient Boosting
+│   ├── GradientBoostingClassifier
+│   └── GradientBoostingRegressor
+├── Histogram-Based Gradient Boosting
+├── XGBoost
+│   ├── XGBClassifier
+│   └── XGBRegressor
+├── LightGBM
+│   ├── LGBMClassifier
+│   └── LGBMRegressor
+├── CatBoost
+│   ├── CatBoostClassifier
+│   ├── CatBoostRegressor
+│   └── CatBoostRanker
+├── NGBoost
+└── Explainable Boosting Machine (EBM)
+
+### 1.7 Neural Networks for Tabular Data
+├── Multilayer Perceptron (MLP)
+│   ├── MLPClassifier
+│   └── MLPRegressor
+├── TabNet
+├── TabTransformer
+├── FT-Transformer
+└── NODE (Neural Oblivious Decision Ensembles)
+
+### 1.8 Other Supervised Models
+├── Rule-Based Classifiers
+├── RIPPER
+├── Decision Lists
+├── Symbolic Regression
+└── Learning Vector Quantization (LVQ)
+
+---
+
+## 2. Ensemble Learning
+
+### 2.1 Bagging
+├── Bagging Classifier
+├── Bagging Regressor
+├── Random Forest
+└── Extra Trees
+
+### 2.2 Boosting
+├── AdaBoost
+├── Gradient Boosting
+├── XGBoost
+├── LightGBM
+└── CatBoost
+
+### 2.3 Voting
+├── Hard Voting Classifier
+├── Soft Voting Classifier
+└── Voting Regressor
+
+### 2.4 Stacking and Blending
+├── Stacking Classifier
+├── Stacking Regressor
+├── Blending
+└── Super Learner
+
+### 2.5 Other Ensemble Techniques
+├── Random Subspace Method
+├── Random Patches
+└── Snapshot Ensembles
+
+---
+
+## 3. Unsupervised Learning
+
+### 3.1 Clustering
+├── K-Means
+├── Mini-Batch K-Means
+├── K-Medoids
+├── Hierarchical Clustering
+│   ├── Agglomerative Clustering
+│   └── Divisive Clustering
+├── DBSCAN
+├── HDBSCAN
+├── OPTICS
+├── Mean Shift
+├── Spectral Clustering
+├── BIRCH
+├── Gaussian Mixture Models (GMM)
+├── Affinity Propagation
+├── Fuzzy C-Means
+└── Self-Organizing Maps (SOM)
+
+### 3.2 Dimensionality Reduction
+├── Principal Component Analysis (PCA)
+├── Incremental PCA
+├── Kernel PCA
+├── Sparse PCA
+├── Truncated SVD
+├── Factor Analysis
+├── Independent Component Analysis (ICA)
+├── Non-Negative Matrix Factorization (NMF)
+├── Random Projection
+├── t-SNE
+├── UMAP
+├── Isomap
+├── Locally Linear Embedding (LLE)
+├── Multidimensional Scaling (MDS)
+├── Autoencoders
+└── Feature Agglomeration
+
+### 3.3 Association Rule Learning
+├── Apriori
+├── FP-Growth
+├── Eclat
+└── Association Rules Mining
+
+### 3.4 Unsupervised Representation Learning
+├── Autoencoders
+├── Variational Autoencoders (VAE)
+├── Contrastive Learning
+├── Self-Supervised Representation Learning
+└── Masked Modeling
+
+### 3.5 Density Estimation
+├── Kernel Density Estimation (KDE)
+├── Gaussian Mixture Models
+├── Parzen Windows
+└── Normalizing Flows
+
+---
+
+## 4. Semi-Supervised Learning
+
+├── Self-Training
+├── Pseudo-Labeling
+├── Label Propagation
+├── Label Spreading
+├── Co-Training
+├── Semi-Supervised SVM (S3VM)
+├── Mean Teacher
+└── FixMatch
+
+---
+
+## 5. Self-Supervised Learning
+
+├── Contrastive Learning
+│   ├── SimCLR
+│   ├── MoCo
+│   └── InfoNCE-Based Methods
+├── Masked Language Modeling
+│   ├── BERT-Style Training
+│   └── Masked Autoencoders
+├── Autoregressive Prediction
+└── Predictive Representation Learning
+
+---
+
+## 6. Reinforcement Learning
+
+### 6.1 Value-Based Methods
+├── Q-Learning
+├── Deep Q-Network (DQN)
+├── Double DQN
+├── Dueling DQN
+└── SARSA
+
+### 6.2 Policy-Based Methods
+├── REINFORCE
+├── Vanilla Policy Gradient
+└── Natural Policy Gradient
+
+### 6.3 Actor-Critic Methods
+├── A2C
+├── A3C
+├── Advantage Actor-Critic
+├── Proximal Policy Optimization (PPO)
+├── Deep Deterministic Policy Gradient (DDPG)
+├── Twin Delayed DDPG (TD3)
+└── Soft Actor-Critic (SAC)
+
+### 6.4 Model-Based Reinforcement Learning
+├── Dynamic Programming
+├── Value Iteration
+├── Policy Iteration
+├── Monte Carlo Tree Search (MCTS)
+└── Model Predictive Control (MPC)
+
+---
+
+## 7. Deep Learning Architectures
+
+### 7.1 Feedforward Networks
+├── Perceptron
+├── Multilayer Perceptron (MLP)
+└── Deep Feedforward Neural Network
+
+### 7.2 Convolutional Neural Networks (CNN)
+├── LeNet
+├── AlexNet
+├── VGG
+├── GoogLeNet / Inception
+├── ResNet
+├── DenseNet
+├── MobileNet
+├── EfficientNet
+├── ConvNeXt
+└── U-Net
+
+### 7.3 Recurrent Neural Networks (RNN)
+├── Vanilla RNN
+├── Long Short-Term Memory (LSTM)
+├── Gated Recurrent Unit (GRU)
+├── Bidirectional RNN
+└── Encoder-Decoder RNN
+
+### 7.4 Transformer Architectures
+├── Encoder-Only
+│   ├── BERT
+│   └── RoBERTa
+├── Decoder-Only
+│   ├── GPT-Style Models
+│   └── LLaMA-Style Models
+├── Encoder-Decoder
+│   ├── T5
+│   └── BART
+├── Vision Transformer (ViT)
+├── Swin Transformer
+├── Time Series Transformers
+└── Multimodal Transformers
+
+### 7.5 Generative Models
+├── Generative Adversarial Networks (GAN)
+│   ├── DCGAN
+│   ├── Conditional GAN
+│   ├── CycleGAN
+│   └── StyleGAN
+├── Variational Autoencoders (VAE)
+├── Diffusion Models
+├── Autoregressive Generative Models
+├── Normalizing Flows
+└── Energy-Based Models
+
+### 7.6 Graph Neural Networks
+├── Graph Convolutional Network (GCN)
+├── Graph Attention Network (GAT)
+├── GraphSAGE
+├── Graph Isomorphism Network (GIN)
+└── Graph Neural Networks with Transformers
+
+---
+
+## 8. Time Series Forecasting
+
+### 8.1 Statistical Models
+├── Naive Forecasting
+├── Moving Average
+├── Simple Exponential Smoothing
+├── Holt's Linear Trend
+├── Holt-Winters / Triple Exponential Smoothing
+├── AR
+├── MA
+├── ARMA
+├── ARIMA
+├── Seasonal ARIMA (SARIMA)
+├── SARIMAX
+├── VAR
+├── VARMAX
+├── State-Space Models
+├── Kalman Filter
+├── Theta Method
+└── TBATS
+
+### 8.2 Machine Learning Forecasting
+├── Linear Regression with Lag Features
+├── Random Forest Forecasting
+├── Gradient Boosting Forecasting
+├── XGBoost Forecasting
+├── LightGBM Forecasting
+├── CatBoost Forecasting
+└── Support Vector Regression
+
+### 8.3 Deep Learning Forecasting
+├── RNN / LSTM / GRU
+├── N-BEATS
+├── N-HiTS
+├── DeepAR
+├── Temporal Convolutional Network (TCN)
+├── Temporal Fusion Transformer (TFT)
+├── Informer
+├── Autoformer
+├── PatchTST
+└── Time Series Foundation Models
+
+---
+
+## 9. Anomaly Detection
+
+### 9.1 Statistical Methods
+├── Z-Score
+├── Modified Z-Score
+├── IQR Method
+└── Statistical Process Control
+
+### 9.2 Machine Learning Methods
+├── Isolation Forest
+├── Local Outlier Factor (LOF)
+├── One-Class SVM
+├── Elliptic Envelope
+├── DBSCAN-Based Detection
+└── HBOS (Histogram-Based Outlier Score)
+
+### 9.3 Deep Learning Methods
+├── Autoencoder-Based Detection
+├── Variational Autoencoder
+├── LSTM-Based Detection
+└── Deep SVDD
+
+---
+
+## 10. Recommendation Systems
+
+├── Popularity-Based Recommendation
+├── Content-Based Filtering
+├── Collaborative Filtering
+│   ├── User-Based
+│   └── Item-Based
+├── Matrix Factorization
+│   ├── SVD
+│   ├── ALS
+│   └── NMF
+├── Factorization Machines
+├── Wide & Deep Models
+├── Neural Collaborative Filtering
+├── Two-Tower Models
+└── Hybrid Recommendation Systems
+
+---
+
+## 11. Specialized Machine Learning
+
+### 11.1 Ranking and Learning to Rank
+├── Pointwise Ranking
+├── Pairwise Ranking
+├── Listwise Ranking
+├── RankNet
+├── LambdaRank
+├── LambdaMART
+└── CatBoostRanker
+
+### 11.2 Survival Analysis
+├── Kaplan-Meier Estimator
+├── Cox Proportional Hazards Model
+├── Accelerated Failure Time Models
+├── Random Survival Forest
+└── Deep Survival Models
+
+### 11.3 Causal Inference
+├── Propensity Score Methods
+├── Matching
+├── Inverse Probability Weighting
+├── Difference-in-Differences
+├── Regression Discontinuity
+├── Instrumental Variables
+├── Double Machine Learning
+└── Causal Forests
+
+### 11.4 Geospatial Machine Learning
+├── Spatial Regression
+├── Spatial Clustering
+├── Geographically Weighted Regression
+└── Spatiotemporal Neural Networks
+
+### 11.5 Computer Vision
+├── Image Classification
+├── Object Detection
+│   ├── YOLO
+│   ├── Faster R-CNN
+│   └── DETR
+├── Image Segmentation
+│   ├── U-Net
+│   └── Mask R-CNN
+├── Pose Estimation
+└── Vision-Language Models
+
+### 11.6 Natural Language Processing (NLP)
+├── Text Classification
+├── Naive Bayes for Text
+├── TF-IDF + Linear Models
+├── Word2Vec
+├── GloVe
+├── FastText
+├── RNN / LSTM / GRU
+├── Transformers
+├── BERT-Based Models
+└── Large Language Models (LLMs)
+
+---
+
+## 12. Model Selection and Optimization Techniques
+*(These are methods used with models, not all standalone models.)*
+
+├── Cross-Validation
+│   ├── K-Fold
+│   ├── Stratified K-Fold
+│   ├── Group K-Fold
+│   ├── Time Series Split
+│   └── Leave-One-Out
+├── Hyperparameter Optimization
+│   ├── Grid Search
+│   ├── Randomized Search
+│   ├── Bayesian Optimization
+│   ├── Optuna
+│   └── Hyperband
+├── Feature Selection
+│   ├── Filter Methods
+│   ├── Wrapper Methods
+│   ├── Embedded Methods
+│   └── Recursive Feature Elimination (RFE)
+├── Regularization
+│   ├── L1
+│   ├── L2
+│   └── Elastic Net
+├── Calibration
+│   ├── Platt Scaling
+│   └── Isotonic Regression
+├── Imbalanced Classification
+│   ├── Class Weights
+│   ├── Random Over-Sampling
+│   ├── Random Under-Sampling
+│   ├── SMOTE
+│   └── SMOTE-Tomek
+└── Interpretability
+    ├── Permutation Importance
+    ├── SHAP
+    ├── LIME
+    └── Partial Dependence Plots
+
+```
