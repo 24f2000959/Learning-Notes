@@ -24,3 +24,14 @@ Class	Training dataset count
 - These counts show that all four classes have substantial representation. 
 - The classes are not perfectly balanced, but there isn't an extreme imbalance either. Start with ordinary multiclass classification before trying 
 - class weights or resampling.
+
+# 1. Correct model parameters
+These are reasonable starting grids for your four-class classification task. They are not guaranteed to be optimal; we will select the best values using validation Macro F1.
+|Model	|Parameters|why|
+|-------|----------|---|
+|SVM|	C, kernel, gamma|	Controls regularization and the decision boundary|
+|Random Forest|	n_estimators, max_depth, min_samples_split, min_samples_leaf|	Controls tree count and complexity|
+|Logistic Regression|	C, solver|	Controls regularization and optimization|
+|LightGBM	|n_estimators, learning_rate, num_leaves, max_depth	|Controls boosting and tree complexity|
+|CatBoost	|iterations, learning_rate, depth, l2_leaf_reg	|Controls boosting, tree depth, and regularization|
+|SGD Classifier|	alpha, penalty, loss|	Controls regularization and the classification objective|
