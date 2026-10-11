@@ -283,3 +283,68 @@ Step tensor: tensor([0, 2, 4, 6, 8])
 Linear spacing: tensor([0.0000, 0.2500, 0.5000, 0.7500, 1.0000])
 Logarithmic spacing: tensor([   10.0000,    56.2341,   316.2278,  1778.2794, 10000.0000])
 ```
+### 4.7 Creating Identity Matrices
+
+The identity matrix is an important concept in linear algebra and neural networks:
+
+code:
+```python
+# Create identity matrices
+
+# 3x3 identity matrix (ones on the diagonal, zeros elsewhere)
+identity_matrix = torch.eye(3)
+
+# 2x4 identity-like matrix (non-square)
+non_square_identity = torch.eye(2, 4)
+
+# Print identity matrices
+print(f"3x3 Identity matrix:\n{identity_matrix}")
+print(f"\n2x4 Identity-like matrix:\n{non_square_identity}")
+```
+output : 
+```
+3x3 Identity matrix:
+tensor([[1., 0., 0.],
+        [0., 1., 0.],
+        [0., 0., 1.]])
+
+2x4 Identity-like matrix:
+tensor([[1., 0., 0., 0.],
+        [0., 1., 0., 0.]])
+```
+### 4.8 Creating Diagonal Matrices
+
+PyTorch allows creation of diagonal matrices from vectors:
+
+code : 
+```python
+# Create a diagonal matrix from a vector
+vector = torch.tensor([1, 2, 3])
+
+diagonal_matrix = torch.diag(vector)
+
+# Extract the diagonal from a matrix
+matrix = torch.tensor([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+extracted_diagonal = torch.diag(matrix)
+
+# Print results
+print(f"Vector: {vector}")
+print(f"Diagonal matrix from vector:\n{diagonal_matrix}")
+print(f"\nMatrix:\n{matrix}")
+print(f"Extracted diagonal: {extracted_diagonal}")
+```
+output : 
+```
+Vector: tensor([1, 2, 3])
+Diagonal matrix from vector:
+tensor([[1, 0, 0],
+        [0, 2, 0],
+        [0, 0, 3]])
+
+Matrix:
+tensor([[1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]])
+Extracted diagonal: tensor([1, 5, 9])
+```
