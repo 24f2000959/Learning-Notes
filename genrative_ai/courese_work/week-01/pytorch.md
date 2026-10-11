@@ -69,6 +69,66 @@ if torch.cuda.is_available():
     print(f"Device capabilities: CUDA {torch.cuda.get_device_capability(0)}")
     print(f"Device properties: {torch.cuda.get_device_properties(0)}")
 ```
+## **3. Introduction to Tensors: Mathematical Foundations**
+### **3.1 Theoretical Background**
+
+**Tensors constitute the fundamental building blocks of machine learning computations.** In the context of deep learning, tensors serve as the primary data structure for representing:
+
+- **Input data**: Images, text sequences, audio signals, and tabular data
+- **Model parameters**: Weights and biases in neural networks
+- **Intermediate computations**: Activations and gradients during training
+- **Output predictions**: Classification probabilities and regression values
+
+### **3.2 Mathematical Definition**
+
+A tensor **T** of rank **n** (or order **n**) is a mathematical object with **n** indices, where each index can range over a specific dimension. Formally:
+
+**T** ∈ ℝᵈ¹ˣᵈ²ˣ...ˣᵈⁿ
+
+Where:
+- **d₁, d₂, ..., dₙ** represent the size of each dimension
+- **n** is the rank/order of the tensor
+- **ℝ** denotes the set of real numbers (though tensors can contain other data types)
+
+### **3.3 Computational Significance**
+
+Tensors enable efficient computation through:
+
+1. **Vectorization**: Operations on entire arrays rather than individual elements
+2. **Parallelization**: GPU acceleration for simultaneous computations
+3. **Automatic Differentiation**: Gradient computation for optimization algorithms
+4. **Memory Efficiency**: Optimized storage and access patterns
+
+### **3.4 Data Representation Through Tensors**
+
+**Tensors provide a unified mathematical framework for representing diverse data types in numerical form.** This numerical representation is essential because machine learning algorithms operate exclusively on numerical data.
+
+#### **3.4.1 Image Representation Example**
+
+Consider a color image representation as a 3-dimensional tensor with shape `[channels, height, width]`:
+
+- **Channels (C)**: Color information (typically 3 for RGB: Red, Green, Blue)
+- **Height (H)**: Vertical resolution in pixels  
+- **Width (W)**: Horizontal resolution in pixels
+
+For example, a standard image might have shape `[3, 224, 224]`, representing:
+- **3 color channels** (RGB)
+- **224 pixels** in height
+- **224 pixels** in width
+- **Total elements**: 3 × 224 × 224 = 150,528 numerical values
+
+![Tensor representation of an image showing the breakdown into color channels and spatial dimensions](https://raw.githubusercontent.com/mrdbourke/pytorch-deep-learning/main/images/00-tensor-shape-example-of-image.png)
+
+*Figure 3.1: Transformation of visual data into tensor representation for computational processing.*
+*Source: learnpytorch.io*
+
+#### **3.4.2 Data Type Implications**
+
+The choice of tensor dimensions and data organization significantly impacts:
+- **Memory consumption**: Higher dimensions require more storage
+- **Computational complexity**: More dimensions increase operation costs
+- **Model architecture design**: Network layers must match tensor shapes
+- **Training efficiency**: Optimal batch sizes depend on tensor dimensions
 
 ## 4 Tensor creation and intialization 
 ```python
