@@ -26,6 +26,7 @@ wide brach --> ──────────────
          ├── till 3rd video
          └── sheet -> https://docs.google.com/spreadsheets/d/1KkoSvC4YIAwTPogPe4kvk04vwr-qIqp2qEw0QwUgyNw/edit?gid=0#gid=0
 └── course:
+      ├── week - 01 - manipulation methods 
 ```
 
 ## 4. Python:
