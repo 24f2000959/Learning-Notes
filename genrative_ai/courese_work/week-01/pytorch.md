@@ -70,3 +70,216 @@ if torch.cuda.is_available():
     print(f"Device properties: {torch.cuda.get_device_properties(0)}")
 ```
 
+## 4 Tensor creation and intialization 
+```python
+# Import the PyTorch library
+import torch
+
+import numpy as np
+
+# Display the PyTorch version
+print(f"PyTorch Version: {torch.__version__}")
+```
+### 4.1 Theoretical Framework
+
+Tensor creation forms the foundation of any deep learning workflow, providing mechanisms to:
+
+1. Initialize data structures for inputs, parameters, and outputs
+2. Control numerical precision through data type specification
+3. Optimize memory usage through appropriate tensor sizing
+4. Ensure model reproducibility through deterministic initialization
+
+### 4.2 Creating Tensors from Python Data Structures
+
+The most direct method to create tensors is from Python data structures like lists:
+```python
+# Create tensors from Python data structures
+
+# Scalar (0-dimensional tensor)
+scalar_tensor = torch.tensor(7)
+
+# Vector (1-dimensional tensor)
+vector_tensor = torch.tensor([1, 2, 3, 4, 5])
+
+# Matrix (2-dimensional tensor)
+matrix_tensor = torch.tensor([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+# 3-dimensional tensor
+tensor_3d = torch.tensor([
+    [[1, 2], [3, 4]],
+    [[5, 6], [7, 8]]
+])
+
+# Print tensor properties
+print(f"Scalar: {scalar_tensor}, shape: {scalar_tensor.shape}, dimensions: {scalar_tensor.dim()}")
+print(f"Vector: {vector_tensor}, shape: {vector_tensor.shape}, dimensions: {vector_tensor.dim()}")
+print(f"Matrix:\n{matrix_tensor}\nshape: {matrix_tensor.shape}, dimensions: {matrix_tensor.dim()}")
+print(f"3D Tensor:\n{tensor_3d}\nshape: {tensor_3d.shape}, dimensions: {tensor_3d.dim()}")
+```
+### 4.3 Data Type Specification
+
+PyTorch tensors can be created with specific data types using the `dtype` parameter:[cite: 10]
+
+code :
+```python
+# Create tensors with specified data types
+
+# Float tensor (default is float32)
+float_tensor = torch.tensor([1.0, 2.0, 3.0], dtype=torch.float32)
+
+# Double-precision float tensor
+double_tensor = torch.tensor([1.0, 2.0, 3.0], dtype=torch.float64)
+
+# Integer tensor
+int_tensor = torch.tensor([1, 2, 3], dtype=torch.int32)
+
+# Long integer tensor
+long_tensor = torch.tensor([1, 2, 3], dtype=torch.int64)
+
+# Boolean tensor
+bool_tensor = torch.tensor([True, False, True], dtype=torch.bool)
+
+# Print data types and memory usage
+print(f"Float32 tensor: {float_tensor.dtype}, bytes per element: {float_tensor.element_size()}")
+print(f"Float64 tensor: {double_tensor.dtype}, bytes per element: {double_tensor.element_size()}")
+print(f"Int32 tensor: {int_tensor.dtype}, bytes per element: {int_tensor.element_size()}")
+print(f"Int64 tensor: {long_tensor.dtype}, bytes per element: {long_tensor.element_size()}")
+print(f"Boolean tensor: {bool_tensor.dtype}, bytes per element: {bool_tensor.element_size()}")
+```
+output :
+```
+Float32 tensor: torch.float32, bytes per element: 4
+Float64 tensor: torch.float64, bytes per element: 8
+Int32 tensor: torch.int32, bytes per element: 4
+Int64 tensor: torch.int64, bytes per element: 8
+Boolean tensor: torch.int32, bytes per element: 1
+```
+### 4.4 Creating Tensors from NumPy Arrays
+
+PyTorch integrates seamlessly with NumPy, allowing conversion between tensors and NumPy arrays:
+
+code :
+```python
+# Create a NumPy array
+np_array = np.array([[1, 2, 3], [4, 5, 6]])
+
+# Convert NumPy array to PyTorch tensor
+tensor_from_numpy = torch.from_numpy(np_array)
+
+# Print original array and converted tensor
+print(f"NumPy array:\n{np_array}\ndtype: {np_array.dtype}")
+
+print(f"\nPyTorch tensor from NumPy:\n{tensor_from_numpy}\ndtype: {tensor_from_numpy.dtype}")
+
+# Demonstrate shared memory (changes to one affect the other)
+np_array[0, 0] = 100
+print(f"\nAfter modifying NumPy array:")
+print(f"NumPy array:\n{np_array}")
+print(f"PyTorch tensor:\n{tensor_from_numpy}")
+```
+output :
+```
+NumPy array:
+[[1 2 3]
+ [4 5 6]]
+dtype: int64
+
+PyTorch tensor from NumPy:
+tensor([[1, 2, 3],
+        [4, 5, 6]])
+dtype: torch.int64
+
+After modifying NumPy array:
+NumPy array:
+[[100   2   3]
+ [  4   5   6]]
+PyTorch tensor:
+tensor([[100,   2,   3],
+        [  4,   5,   6]])
+```
+### 4.5 Creating Empty, Ones, and Zeros Tensors
+
+PyTorch provides factory functions to create tensors with specific fill values:
+
+code : 
+```python
+# Create tensors with specific values
+
+# Zeros tensor (3x3 matrix filled with zeros)
+zeros_tensor = torch.zeros(3, 3)
+
+# Ones tensor (2x4 matrix filled with ones)
+ones_tensor = torch.ones(2, 4)
+
+# Empty tensor (uninitialized memory, values are whatever was in memory)
+empty_tensor = torch.empty(2, 2)
+
+# Tensor filled with a specific value (3x2 matrix filled with 42)
+filled_tensor = torch.full((3, 2), 42)
+
+# Print created tensors
+print(f"Zeros tensor:\n{zeros_tensor}")
+
+print(f"\nOnes tensor:\n{ones_tensor}")
+
+print(f"\nEmpty tensor (uninitialized values):\n{empty_tensor}")
+
+print(f"\nTensor filled with 42:\n{filled_tensor}")
+```
+output : 
+```
+Zeros tensor:
+tensor([[0., 0., 0.],
+        [0., 0., 0.],
+        [0., 0., 0.]])
+
+Ones tensor:
+tensor([[1., 1., 1., 1.],
+        [1., 1., 1., 1.]])
+
+Empty tensor (uninitialized values):
+tensor([[0.0000e+00, 1.5554e-43],
+        [1.0267e-08, 1.3310e+22]])
+
+Tensor filled with 42:
+tensor([[42, 42],
+        [42, 42],
+        [42, 42]])
+```
+### 4.6 Creating Tensors with Sequential Values
+
+PyTorch provides functions to create tensors with sequential or evenly spaced values:
+
+code : 
+```python
+# Create sequential tensors
+
+# Arrange values from 0 to 9
+range_tensor = torch.arange(0, 10)
+
+# Arrange values from 0 to 9 with step
+step_tensor = torch.arange(0, 10, 2)
+
+# Linear spacing: 5 values evenly spaced between 0 and 1
+linear_tensor = torch.linspace(0, 1, 5)
+
+# Logarithmic spacing: 5 values logarithmically spaced between 10^1 and 10^4
+log_tensor = torch.logspace(1, 4, 5)
+
+# Print sequential tensors
+print(f"Range tensor: {range_tensor}")
+print(f"Step tensor: {step_tensor}")
+print(f"Linear spacing: {linear_tensor}")
+print(f"Logarithmic spacing: {log_tensor}")
+```
+output:
+```
+Range tensor: tensor([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+Step tensor: tensor([0, 2, 4, 6, 8])
+Linear spacing: tensor([0.0000, 0.2500, 0.5000, 0.7500, 1.0000])
+Logarithmic spacing: tensor([   10.0000,    56.2341,   316.2278,  1778.2794, 10000.0000])
+```
