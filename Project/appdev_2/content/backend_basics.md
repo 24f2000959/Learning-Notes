@@ -51,7 +51,7 @@ LocalDevelopmentConfig
         ├── SQLALCHEMY_DATABASE_URI
         └── JWT_SECRET_KEY
 ```
-
+- `JWT_SECRET_KEY = "this-is-a-secret-key"` -> this helps to store user credentials in session . so we can use it further .
 #### database.py
 ```python
 from flask_sqlalchmey import SQLAlchmey
