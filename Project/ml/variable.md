@@ -580,7 +580,22 @@ def preprocess_step5_catboost(df):
   return df
 ```
 
+# Step 6: Ratings, Compliance & Operator Metro Metrics (Variables 33 to 43)
+We have reached the final group of variables! This block covers user satisfaction scores, regulatory compliance, review velocity, and the operator's footprint within a specific metro.
 
+Higher workstation tiers often command distinct ratings profiles, professional compliance statuses, and specific portfolio densities per metro market.
+
+### What these variables look like:
+33–39. Scores (score_overall, score_accuracy, score_condition, score_onboarding, score_support, score_access, score_value): Ratings ranging from 0 to 10.
+40. compliance_status: Regulatory or licensing status (e.g., unlicensed, licensed). Categorical.
+41. Operator Metro Splits (operator_metro_whole, operator_metro_private, operator_metro_shared): Counts of how many whole spaces, private zones, or shared zones the operator runs in this metro.
+42. operator_metro_units: Total listings this operator runs in this specific metro.
+43. reviews_per_month: Average reviews per month over the listing's lifetime.
+
+### CatBoost Strategy for Step 6:
+Handle Categorical Compliance: Fill missing values in compliance_status with 'missing' so CatBoost handles it cleanly as a category.
+
+Impute Numerical Ratings & Counts: Fill missing scores and metro unit counts with 0 (indicating unrated or zero presence).
 
 
 
