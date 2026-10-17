@@ -477,6 +477,124 @@ def preprocess_step4_catboost(df):
 ```
 
 
+# Step 5: Terms, Dates & Booking Windows (Variables 19 to 32)
+This group of variables covers how flexible bookings are (term limits), how available the space is (open slots over different time windows), and how active the listing is (review counts and booking load).
+
+Higher workstation tiers often command longer minimum terms, have distinct booking patterns, and tend to accumulate more reviews and higher booking loads.
+
+### What these variables look like:
+snapshot_start_date, snapshot_end_date: The period covered by the snapshot.
+20–23. Term Limits (min_term_days, max_term_days, floors, ceilings, and averages): The shortest and longest bookings a listing accepts, along with their distributions over time.
+
+bookable: Whether the listing is currently accepting bookings (true/false).
+25, 29. Open Slots (open_slots_a, b, c, d, e): Days still open over increasing look-ahead windows.
+26–28, 30. Review Counts (review_count, review_count_12m, review_count_30d, review_count_prev_yr): Total reviews and recent review activity.
+
+booked_load: Estimated days booked over the past year (0 to 255).
+
+first_review_date, last_review_date: Dates of the earliest and most recent reviews (gives us listing age/tenure).
+
+### CatBoost Strategy for Step 5:
+Clean Boolean Flags: Convert bookable into 1 / 0.
+
+Extract Recency & Tenure from Dates: Convert first_review_date and last_review_date into days relative to the snapshot start date (e.g., "days since last review" and "total review lifespan").
+
+Calculate Activity Ratios: Find the ratio of recent reviews (review_count_12m) to total reviews to see if a space is gaining or losing popularity.
+
+```python
+import numpy as np
+import pandas as pd
+
+
+def preprocess_step5_catboost(df):
+  print('--- Processing Step 5: Terms, Dates & Booking Windows ---')
+
+  # 1. Clean Boolean columns
+  if 'bookable' in df.columns:
+    df['bookable'] = (
+        df['bookable']
+        .map({'t': 1, 'f': 0, True: 1, False: 0, 'True': 1, 'False': 0})
+        .fillna(-1)
+        .astype(int)
+    )
+
+  # 2. Date Engineering (Convert strings to datetime and calculate time deltas)
+  date_cols = ['snapshot_start_date', 'first_review_date', 'last_review_date']
+  for col in date_cols:
+    if col in df.columns:
+      df[col] = pd.to_datetime(df[col], errors='coerce')
+
+  # Use snapshot_start_date as our reference point (or fallback to max snapshot date)
+  ref_date = (
+      df['snapshot_start_date'].max()
+      if 'snapshot_start_date' in df.columns
+      else pd.to_datetime('2024-08-20')
+  )
+
+  if 'last_review_date' in df.columns:
+    df['days_since_last_review'] = (
+        ref_date - df['last_review_date']
+    ).dt.days.fillna(-1)
+
+  if 'first_review_date' in df.columns and 'last_review_date' in df.columns:
+    df['review_lifespan_days'] = (
+        df['last_review_date'] - df['first_review_date']
+    ).dt.days.fillna(0)
+
+  # 3. Review Velocity Ratios
+  if 'review_count_12m' in df.columns and 'review_count' in df.columns:
+    # Ratio of reviews in the last year vs. total historical reviews
+    df['recent_review_ratio'] = df['review_count_12m'] / (
+        df['review_count'].replace(0, 1)
+    )
+
+  # 4. Fill missing values for numerical term limits, slots, and loads
+  num_cols = [
+      'min_term_days',
+      'max_term_days',
+      'min_term_floor',
+      'min_term_ceiling',
+      'max_term_floor',
+      'max_term_ceiling',
+      'min_term_avg',
+      'max_term_avg',
+      'open_slots_a',
+      'open_slots_b',
+      'open_slots_c',
+      'open_slots_d',
+      'open_slots_e',
+      'review_count',
+      'review_count_12m',
+      'review_count_30d',
+      'review_count_prev_yr',
+      'booked_load',
+  ]
+  for col in num_cols:
+    if col in df.columns:
+      df[col] = df[col].fillna(0)
+
+  # Drop raw datetime columns so CatBoost doesn't throw type errors
+  drop_raw = ['snapshot_start_date', 'snapshot_end_date', 'first_review_date', 'last_review_date']
+  df.drop(columns=[c for c in drop_raw if c in df.columns], inplace=True, errors='ignore')
+
+  return df
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
