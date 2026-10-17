@@ -291,6 +291,193 @@ train_df = preprocess_step1_catboost(train)
 test_df = preprocess_step1_catboost(test)
 ```
 
+# Step 2: Location & Spatial Features (Variables 9 to 11, and 44)
+These features tell us where the workspace is located across neighborhoods, boroughs, coordinates, and metropolitan markets.
+
+### What these variables look like:
+`zone`: A smaller neighbourhood-level area (e.g., ZN-0923, ZN-0779). High cardinality.
+
+`borough`: A larger administrative district inside the metro. Note: 77% of this column is null!
+
+`geo_lat`, `geo_lon`: Exact latitude and longitude coordinates.
+
+`metro`: The metropolitan market the listing sits in (e.g., MTR-09, MTR-11).
+
+CatBoost-Optimized Strategy for Step 2:
+Handling High-Cardinality & Missing Categoricals (`zone`, `borough`, `metro`): Just like in Step 1, we will keep these as strings/objects and fill missing values (especially important for borough since 77% of it is null) so CatBoost can handle them natively.
+
+Spatial Clustering (`geo_lat`, `geo_lon`): Tree models (even CatBoost) can struggle to map 2D continuous coordinates (latitude/longitude) into clear geographic boundaries on their own. We will use K-Means clustering to group coordinates into spatial clusters (e.g., 50 clusters). This acts as a synthetic "neighborhood" feature and helps CatBoost immensely, especially where zone or borough data is missing.
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.cluster import KMeans
+
+
+def preprocess_step2_catboost(df):
+  print('--- Processing Step 2: Location & Spatial Features (CatBoost Version) ---')
+
+  # 1. Handle Categorical Location Features for CatBoost
+  # Fill nulls with 'missing' so CatBoost treats missing values as a distinct category
+  cat_location_cols = ['zone', 'borough', 'metro']
+  for col in cat_location_cols:
+    if col in df.columns:
+      df[col] = df[col].astype(str).fillna('missing')
+
+  # 2. Spatial Clustering using Latitude and Longitude
+  if 'geo_lat' in df.columns and 'geo_lon' in df.columns:
+    # Fill missing coordinates with the median before clustering
+    lat_median = df['geo_lat'].median()
+    lon_median = df['geo_lon'].median()
+
+    coords = df[['geo_lat', 'geo_lon']].fillna(
+        {'geo_lat': lat_median, 'geo_lon': lon_median}
+    )
+
+    # Fit K-Means to create 50 spatial zones/clusters
+    # Note: In a production pipeline, you should fit KMeans on train_df ONLY and transform both,
+    # but for a quick script, fitting on the current dataframe works well.
+    kmeans = KMeans(n_clusters=50, random_state=42, n_init=10)
+    df['geo_cluster'] = kmeans.fit_predict(coords)
+
+    # Convert geo_cluster to string/category so CatBoost can treat it as a categorical feature
+    df['geo_cluster'] = df['geo_cluster'].astype(str)
+
+  return df
+```
+
+
+# Step 3: Space Attributes & Capacity (Variables 12 to 17)
+### What these variables look like:
+1. `space_class`: The type of property (e.g., Ground Bay, Premium Unit, Boutique Workroom). Categorical.
+2. `access_type`: How much of the property a booking gives access to (whole_unit, private_zone). Categorical.
+3. `max_seats`: How many people the space can hold (1 to 16). Numerical.
+4. `utility_rooms`: Number of utility rooms like kitchens and washrooms (0.5 to 50). Numerical.
+5. `zones`: Number of separate working areas (0 to 50). Numerical.
+6. `workstations`: Number of desks or work positions (1 to 60). Numerical.
+
+```python
+def preprocess_step3_catboost(df):
+  print('--- Processing Step 3: Space Attributes & Capacity ---')
+
+  # 1. Handle Categorical Space Features for CatBoost
+  cat_space_cols = ['space_class', 'access_type']
+  for col in cat_space_cols:
+    if col in df.columns:
+      df[col] = df[col].astype(str).fillna('missing')
+
+  # 2. Fill missing values for numerical attributes
+  num_cols = ['max_seats', 'utility_rooms', 'zones', 'workstations']
+  for col in num_cols:
+    if col in df.columns:
+      df[col] = df[col].fillna(0)
+
+  # 3. Create Interaction Features (Ratios & Densities)
+  # Avoid division by zero by adding a small epsilon or checking > 0
+  if 'workstations' in df.columns and 'zones' in df.columns:
+    df['workstations_per_zone'] = df['workstations'] / (
+        df['zones'].replace(0, 1)
+    )
+
+  if 'utility_rooms' in df.columns and 'workstations' in df.columns:
+    df['utility_per_workstation'] = df['utility_rooms'] / (
+        df['workstations'].replace(0, 1)
+    )
+
+  if 'max_seats' in df.columns and 'workstations' in df.columns:
+    df['seat_to_workstation_ratio'] = df['max_seats'] / (
+        df['workstations'].replace(0, 1)
+    )
+
+  return df
+```
+
+```python
+from catboost import CatBoostClassifier
+from sklearn.metrics import f1_score
+
+# Dynamically grab all string/object columns as categoricals for CatBoost
+categorical_cols = X_train.select_dtypes(
+    include=['object', 'string', 'category']
+).columns.tolist()
+
+cat_model = CatBoostClassifier(
+    iterations=1500,
+    learning_rate=0.03,  # Lower learning rate for better generalization
+    depth=6,  # Slightly lower depth to prevent overfitting
+    loss_function='MultiClass',
+    random_seed=42,
+    task_type='GPU',
+    eval_metric='TotalF1:average=Macro',  # Track F1 score directly during training!
+    early_stopping_rounds=100,  # Stops if validation score doesn't improve for 100 rounds
+    verbose=100,
+)
+
+# Train with an evaluation set so CatBoost knows when to stop
+cat_model.fit(
+    X_train,
+    y_train,
+    cat_features=categorical_cols,
+    eval_set=(X_test, y_test),
+    use_best_model=True,
+)
+
+# Evaluate final score properly (y_true first, y_pred second)
+y_pred = cat_model.predict(X_test)
+score = f1_score(y_test, y_pred, average='macro')
+print('Optimized CatBoost Macro F1-Score:', score)
+```
+
+
+# Step 4: Facilities Array (facilities)
+This is one of the most interesting variables in your dataset. Variable 18 (facilities) has over 251,000 unique combinations stored as a stringified list of facility codes (e.g., ["FCL-087", "FCL-007", "FCL-085"]).
+
+Higher workstation tiers usually offer more amenities (like conference rooms, high-speed printing, lounges, etc.).
+
+### The CatBoost-Optimized Trick for Text/Array Features:
+Because there are hundreds of thousands of unique combinations, you shouldn't one-hot encode every single facility code (that would create thousands of sparse columns and slow things down). Instead, CatBoost has native text feature support!
+
+We can do two things:
+
+Extract the total number of facilities (facility_count) as a numerical feature.
+
+Convert the list array into a space-separated string (e.g., "FCL-087 FCL-007 FCL-085") and let CatBoost treat it as a text feature, automatically parsing and learning from the individual facility codes.
+```python
+import ast
+import pandas as pd
+
+
+def preprocess_step4_catboost(df):
+  print('--- Processing Step 4: Facilities Array ---')
+
+  if 'facilities' in df.columns:
+
+    # 1. Safely parse stringified lists into actual Python lists
+    def parse_facilities(x):
+      if pd.isna(x):
+        return []
+      try:
+        # Converts '["FCL-087", "FCL-007"]' into ['FCL-087', 'FCL-007']
+        return ast.literal_eval(x)
+      except:
+        return []
+
+    parsed_list = df['facilities'].apply(parse_facilities)
+
+    # 2. Extract total number of amenities as a numerical feature
+    df['facility_count'] = parsed_list.apply(len)
+
+    # 3. Convert list back into a space-separated string for CatBoost's text feature processing
+    df['facilities_text'] = parsed_list.apply(lambda x: ' '.join(x))
+
+    # Drop the raw messy JSON string column
+    df.drop(columns=['facilities'], inplace=True, errors='ignore')
+
+  return df
+```
+
+
+
 
 
 
