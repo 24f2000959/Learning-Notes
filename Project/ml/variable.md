@@ -215,3 +215,31 @@ eg : t
          - Other (215219)  77%
 
 ```
+# Step 1: Operator-Level Features (Variables 1 to 8)
+These features tell us 
+- who is running the listing
+- how experienced they are on the platform
+- whether they are verified, and how large their portfolio is.
+
+### What these variables look like:
+1. `operator_ref`: The operator's unique name/ID (4,190 unique values). High cardinality categorical.
+2. `operator_platform_age_years` & `operator_platform_age_months`: How long ago the operator joined the platform.
+3. `operator_active_years` & `operator_active_months`: How long they've actively been listing spaces.
+4. `operator_class`: Their tier/type (e.g., unverified_operator, independent_operator, managed_operator).
+5. `operator_certified`: Whether they hold a certified badge (true, false, null).
+6. `operator_portfolio_size`: Total listings they run across all metros (ranges up to 529k). Heavy skew expected.
+7. `operator_has_avatar`: Whether their profile has a picture (true, false, null).
+8. `operator_id_verified`: Whether their identity is verified (true, false, null).
+
+### Why these matter for Workstation Tiers:
+- **Experience & Professionalism**: Operators who have been on the platform longer (`operator_active_years`) or have a massive portfolio (`operator_portfolio_size`) are likely running higher-tier, professional workspaces (Tier 3 or 4) rather than casual, individual setups.
+
+- **Trust & Verification**: `operator_certified`, `operator_id_verified`, and `operator_has_avatar` act as trust signals. Higher workstation tiers often correlate with professional, fully-verified operators.
+
+
+
+
+
+
+
+
