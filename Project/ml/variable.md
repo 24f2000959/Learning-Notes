@@ -236,7 +236,60 @@ These features tell us
 
 - **Trust & Verification**: `operator_certified`, `operator_id_verified`, and `operator_has_avatar` act as trust signals. Higher workstation tiers often correlate with professional, fully-verified operators.
 
+```python
+def preprocess_step1_catboost(df):
+  print('--- Processing Step 1: Operator Features (CatBoost Version) ---')
 
+  # 1. Combine years and months into a single continuous float metric (Total Years)
+  if ('operator_platform_age_years' in df.columns and 'operator_platform_age_months' in df.columns):
+    df['operator_platform_total_years'] = (
+                                                df['operator_platform_age_years'].fillna(0)
+                                                + df['operator_platform_age_months'].fillna(0) / 12.0
+                                            )
+
+  if ('operator_active_years' in df.columns and 'operator_active_months' in df.columns):
+    df['operator_active_total_years'] = (
+                                                df['operator_active_years'].fillna(0)
+                                                + df['operator_active_months'].fillna(0) / 12.0
+                                            )
+
+  # 2. Handle Boolean/Flag columns (convert 't'/'f' to 1/0, and fill nulls with -1)
+  bool_cols = [
+                  'operator_certified',
+                  'operator_has_avatar',
+                  'operator_id_verified',
+              ]
+    
+  for col in bool_cols:
+    if col in df.columns:
+      df[col] = (
+          df[col]
+          .map({'t': 1, 'f': 0, True: 1, False: 0, 'True': 1, 'False': 0})
+          .fillna(-1)
+          .astype(int)
+      )
+
+  # 3. Handle Skewed Numeric Features (Portfolio Size ranges up to 529k)
+  if 'operator_portfolio_size' in df.columns:
+    df['operator_portfolio_size_log'] = np.log1p(df['operator_portfolio_size'].fillna(0))
+
+  # 4. Categorical handling for CatBoost:
+  # Keep them as strings/objects. Just fill missing values so CatBoost doesn't crash.
+  cat_cols = ['operator_ref', 'operator_class']
+  for col in cat_cols:
+    if col in df.columns:
+      df[col] = df[col].astype(str).fillna('missing')
+
+  return df
+
+
+
+# 1. Preprocess your training dataset
+train_df = preprocess_step1_catboost(train)
+
+# 2. Preprocess your test dataset using the EXACT SAME function
+test_df = preprocess_step1_catboost(test)
+```
 
 
 
