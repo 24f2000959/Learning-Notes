@@ -25,3 +25,8 @@ git add .
 git commit -m "Milestone-1 TMA"
 git push
 ```
+
+### how to remove from staging 
+```python
+git restore --staged templates
+```
