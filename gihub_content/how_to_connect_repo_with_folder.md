@@ -1,4 +1,4 @@
-# how to connect folder to github
+# how to clone my repo in folder 
 First, check whether Git is already initialized:
 ```python
 git status
@@ -9,9 +9,9 @@ If Git is not initialized, run:
 git init
 ```
 
-#### Now connect your folder to your GitHub repository using its HTTPS URL:
+#### Now clone repo to folder using ssh url :
 ```python
-git remote add origin https://github.com/USERNAME/Trekking_Management.git
+git clone <shh_url>
 ```
 
 Verify the connection:
