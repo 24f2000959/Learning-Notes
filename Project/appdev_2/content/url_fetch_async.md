@@ -56,3 +56,7 @@ async handleRegister() {
 
 
 - **The Notification:** It calls `this.$emit("registered")`. This tells Vue: "Hey, the registration process inside this child component is now complete!"
+
+- `await response.json()`: if i forget await
+  1. data won't be your data—it will be a "Promise"
+      - `Because response.json()` takes a moment to read and parse the stream, it doesn't instantly return your data. Instead, it immediately returns a Promise object (essentially a placeholder ticket that says "I promise to give you the data once I'm done parsing it").
