@@ -53,3 +53,6 @@ async handleRegister() {
   - `response.ok` checks if the HTTP status code falls in the **successful range** of `200` to `299` (e.g., `200 OK`, `201 Created`, `204 No Content`).
     - If the status code is between `200` and `299`, `response.ok` is true.
     - If the status code is anything else—such as a `400 (Bad Request)`, `401 (Unauthorized)`, `404 (Not Found)`, or `500 (Internal Server Error)`—response.ok is false.
+
+
+- **The Notification:** It calls `this.$emit("registered")`. This tells Vue: "Hey, the registration process inside this child component is now complete!"
