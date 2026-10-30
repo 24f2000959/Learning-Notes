@@ -26,3 +26,30 @@ Let’s trace how your new handleRegister function runs step by step:
 
 ## Pro-Tip for Beginners
 Always remember to wrap your await calls inside a try...atch block (like the template provided). Because await turns promise rejections into runtime errors, forgetting a try...catch can lead to unhandled promise rejections if your network request fails!
+
+```python
+async handleRegister() {
+  try {
+    const response = await fetch("http://localhost:5000/api/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(this.form)
+    });
+
+    if (!response.ok) {
+      throw new Error("registration failed");
+    }
+
+    const data = await response.json();
+    this.$emit("registered");
+  } catch (error) {
+    console.log(error);
+  }
+}
+```
+- `response.ok` -> that tells you whether your HTTP request was successful.
+  - `response.ok` checks if the HTTP status code falls in the **successful range** of `200` to `299` (e.g., `200 OK`, `201 Created`, `204 No Content`).
+    - If the status code is between `200` and `299`, `response.ok` is true.
+    - If the status code is anything else—such as a `400 (Bad Request)`, `401 (Unauthorized)`, `404 (Not Found)`, or `500 (Internal Server Error)`—response.ok is false.
