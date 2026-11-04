@@ -1,4 +1,5 @@
-.example {
+```
+{
 
     /* 1. Positioning */
     position: relative;
@@ -100,3 +101,4 @@
     user-select: none;
 
 }
+```
